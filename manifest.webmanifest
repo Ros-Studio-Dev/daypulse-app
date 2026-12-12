@@ -1,0 +1,28 @@
+{
+  "id": "./",
+  "name": "日律 · DayPulse",
+  "short_name": "日律",
+  "description": "极简习惯打卡、联动番茄专注与 15 周热力图统计 — 100% 本地隐私、离线可用",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0F131A",
+  "theme_color": "#FF6B4A",
+  "lang": "zh-Hans",
+  "categories": ["productivity", "lifestyle", "utilities"],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

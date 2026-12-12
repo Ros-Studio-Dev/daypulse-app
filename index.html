@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>日律 · DayPulse</title>
+  <meta name="description" content="极简习惯打卡、联动番茄专注与 15 周活动热力图 — 100% 本地隐私、离线可用" />
+  <meta name="theme-color" content="#FF6B4A" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0B0D12" media="(prefers-color-scheme: dark)" />
+
+  <!-- iOS Safari PWA full-screen standalone metadata -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="日律" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="icons/favicon.png" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Onboarding Overlay -->
+    <div id="onboarding-root" class="onboarding-root hidden"></div>
+
+    <!-- Main App Layout -->
+    <div id="main-shell" class="main-shell hidden">
+      <header class="top-bar" id="top-bar"></header>
+
+      <!-- Install PWA subtle banner (mobile browser only, dismissible) -->
+      <div id="install-banner" class="install-banner hidden"></div>
+
+      <main id="tab-content" class="tab-content" role="main"></main>
+
+      <!-- Floating iOS Liquid Glass Tab Bar -->
+      <nav class="tab-bar-wrap" aria-label="Primary Navigation">
+        <div class="tab-bar" id="tab-bar"></div>
+      </nav>
+    </div>
+
+    <!-- Modal / Bottom Sheet Container -->
+    <div id="modal-backdrop" class="modal-backdrop hidden" aria-hidden="true"></div>
+    <div id="modal-sheet" class="modal-sheet hidden" role="dialog" aria-modal="true"></div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- Hidden File Input for JSON Backup Restore -->
+    <input type="file" id="json-import-input" accept="application/json,.json" class="sr-only" />
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
