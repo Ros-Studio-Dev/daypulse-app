@@ -12,7 +12,42 @@
     emerald: { hex: '#10B981', hex2: '#34D399', soft: 'rgba(16,185,129,0.14)', zh: '森林绿', en: 'Emerald' },
     ocean:   { hex: '#0EA5E9', hex2: '#38BDF8', soft: 'rgba(14,165,233,0.14)', zh: '海湾蓝', en: 'Ocean' },
     amber:   { hex: '#F59E0B', hex2: '#FBBF24', soft: 'rgba(245,158,11,0.14)', zh: '琥珀金', en: 'Amber' },
-    rose:    { hex: '#EC4899', hex2: '#F472B6', soft: 'rgba(236,72,153,0.14)', zh: '绯樱粉', en: 'Rose' }
+    rose:    { hex: '#EC4899', hex2: '#F472B6', soft: 'rgba(236,72,153,0.14)', zh: '绯樱粉', en: 'Rose' },
+    violet:  { hex: '#8B5CF6', hex2: '#C084FC', soft: 'rgba(139,92,246,0.14)', zh: '极光紫', en: 'Violet' },
+    gold:    { hex: '#D97706', hex2: '#FCD34D', soft: 'rgba(217,119,6,0.15)',  zh: '曜石金', en: 'Gold' }
+  };
+
+  // Optional creator tip links (drop assets/wechat-pay.png & assets/alipay.png to display your real QR codes automatically)
+  const CREATOR_CONFIG = {
+    appUrl: 'https://wxy17363718920-a11y.github.io/daypulse-app/',
+    wechatQR: 'assets/wechat-pay.png',
+    alipayQR: 'assets/alipay.png',
+    externalTipUrl: '' // e.g. https://afdian.com/a/yourname
+  };
+
+  const DAILY_QUOTES = {
+    zh: [
+      '微小的日常坚持，终会汇聚成不可阻挡的复利。',
+      '不必追求完美的一天，只需开启专注的此刻。',
+      '种一棵树最好的时间是十年前，其次是现在。',
+      '真正的自由，来自持续稳定的生活节律。',
+      '完成比完美更重要，先打卡，再优化。',
+      '把注意力放在今天能做好的三件小事上。',
+      '慢一点没关系，只要每天都在往前走。',
+      '自律不是束缚，而是把时间留给真正热爱的事。',
+      '每一个不曾起舞的日子，都可以从一次 25 分钟专注开始。',
+      '好习惯就像呼吸，坚持过前两周就会自然发生。'
+    ],
+    en: [
+      'Small daily actions compound into extraordinary momentum.',
+      'You do not need a perfect day — just one focused session.',
+      'Consistency beats intensity when building habits that last.',
+      'Protect your attention; it is your most valuable rhythm.',
+      'Done is better than perfect. Check it off and keep moving.',
+      'Show up today, even if it is only for ten focused minutes.',
+      'Your future self is built by what you repeat quietly today.',
+      'Clarity comes from action, not endless planning.'
+    ]
   };
 
   const PALETTE = ['#FF6B4A','#F59E0B','#10B981','#0EA5E9','#5856D6','#EC4899','#8B5CF6','#14B8A6','#EF4444','#6366F1'];
@@ -58,7 +93,12 @@
     download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
     upload: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>',
     trash: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
-    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>'
+    phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M12 18h.01"/></svg>',
+    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>',
+    volumeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
+    volumeOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+    rain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2M12 17v4M16 19v2"/></svg>',
+    waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>'
   };
 
   const HABIT_ICON_KEYS = ['book','drop','flame','run','moon','leaf','heart','pen','laptop','dumbbell','coffee','sparkles','sunrise','sun','music','globe','bed','brain'];
@@ -212,7 +252,40 @@
       privacySummary: '所有习惯、打卡与专注数据均仅保存在您本机浏览器的本地存储中。日律无广告、无账号、零第三方追踪，随时可导出 JSON/CSV 备份或一键清空。',
       weekdaysShort: ['日','一','二','三','四','五','六'],
       cups: '杯',
-      times: '次'
+      times: '次',
+      sharePoster: '生成分享海报',
+      posterToday: '今日打卡',
+      posterHeatmap: '15 周热力图',
+      styleMidnight: '暗夜流光',
+      styleCoral: '珊瑚晨曦',
+      stylePure: '极简素白',
+      saveOrSharePoster: '保存 / 分享高清海报',
+      posterLongPressTip: '提示：在 iPhone Safari 中也可直接长按上方海报保存到相册',
+      posterSaved: '高清海报已生成保存',
+      ambientTitle: '专注白噪音（纯本地合成，零流量）',
+      ambientOff: '静音',
+      ambientRain: '雨声',
+      ambientOcean: '海浪',
+      ambientFire: '壁炉',
+      ambientCafe: '咖啡馆',
+      ambientVolume: '音量',
+      ambientAuto: '专注时自动播放白噪音',
+      supportHeroTitle: '请作者喝杯咖啡',
+      supportHeroSub: '日律完全免费且零广告，支持独立开发与未来上架 App Store',
+      supportSheetTitle: '支持独立开发者',
+      supportStory: '「日律」目前 100% 免费、零广告、纯本地运行。如果它帮助你养成了好习惯，欢迎请作者喝杯咖啡，助力早日凑齐苹果开发者年费正式上架 App Store！',
+      wechatPay: '微信赞赏',
+      alipay: '支付宝',
+      qrSlotTitle: '{channel}赞赏码预留位',
+      qrSlotSub: '放入 web-pwa/assets/{file} 后将自动展示你的真实收款码',
+      copyShareLink: '复制应用网址，分享给朋友',
+      linkCopied: '应用链接已复制，感谢分享！',
+      personalization: '个性化定制',
+      customAppNameLabel: '自定义应用名',
+      customAppNamePh: '默认：日律',
+      displayNameLabel: '海报署名/昵称',
+      displayNamePh: '例如：小宇的自律日常（可选）',
+      showDailyQuote: '首页显示每日一句'
     },
     en: {
       appName: 'DayPulse',
@@ -359,7 +432,40 @@
       privacySummary: 'All habits, check-ins, and focus sessions stay strictly on your device. No account, no ads, zero tracking. Export JSON/CSV or erase anytime.',
       weekdaysShort: ['S','M','T','W','T','F','S'],
       cups: 'cups',
-      times: 'times'
+      times: 'times',
+      sharePoster: 'Share Poster',
+      posterToday: 'Today Card',
+      posterHeatmap: '15-Week Heatmap',
+      styleMidnight: 'Midnight',
+      styleCoral: 'Coral Dawn',
+      stylePure: 'Pure Light',
+      saveOrSharePoster: 'Save / Share HD Poster',
+      posterLongPressTip: 'Tip: On iPhone Safari you can also long-press the poster image to save.',
+      posterSaved: 'HD poster downloaded',
+      ambientTitle: 'Focus Ambient Sound (100% Offline)',
+      ambientOff: 'Off',
+      ambientRain: 'Rain',
+      ambientOcean: 'Ocean',
+      ambientFire: 'Fire',
+      ambientCafe: 'Café',
+      ambientVolume: 'Volume',
+      ambientAuto: 'Auto-play sound during Focus',
+      supportHeroTitle: 'Buy the Creator a Coffee',
+      supportHeroSub: 'DayPulse is 100% free & ad-free. Support future iOS App Store launch!',
+      supportSheetTitle: 'Support the Creator',
+      supportStory: 'DayPulse is built independently — 100% free, zero ads, and private on-device. Every coffee helps keep improving it and fund the official Apple App Store launch!',
+      wechatPay: 'WeChat Pay',
+      alipay: 'Alipay',
+      qrSlotTitle: '{channel} QR Placeholder',
+      qrSlotSub: 'Drop web-pwa/assets/{file} to display your live QR code automatically.',
+      copyShareLink: 'Copy App Link & Share with Friends',
+      linkCopied: 'App link copied — thank you for sharing!',
+      personalization: 'Personalization',
+      customAppNameLabel: 'Custom App Title',
+      customAppNamePh: 'Default: DayPulse',
+      displayNameLabel: 'Poster Display Name',
+      displayNamePh: 'e.g. Alex (optional)',
+      showDailyQuote: 'Show Daily Quote on Today'
     }
   };
 
@@ -378,7 +484,13 @@
         shortBreakMinutes: 5,
         longBreakMinutes: 15,
         autoLogLinkedHabit: true,
-        soundEnabled: true
+        soundEnabled: true,
+        ambientSound: 'off',
+        ambientVolume: 0.55,
+        ambientAutoPlay: true,
+        displayName: '',
+        customAppName: '',
+        showDailyQuote: true
       },
       habits: [],
       focusSessions: []
@@ -420,6 +532,19 @@
   let selectedHeatmapKey = null;
   let deferredInstallPrompt = null;
   let onboardingSelected = new Set(['morning-reading', 'stay-hydrated', 'deep-work']);
+  let quoteOffset = 0;
+
+  function effectiveAppName() {
+    const custom = (state.settings.customAppName || '').trim();
+    return custom || t('appName');
+  }
+
+  function getDailyQuote() {
+    const list = DAILY_QUOTES[currentLang()] || DAILY_QUOTES.zh;
+    const now = new Date();
+    const dayIndex = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 86400000);
+    return list[(dayIndex + quoteOffset) % list.length];
+  }
 
   // Focus Timer runtime state (wall-clock driven)
   const timer = {
@@ -986,7 +1111,7 @@
     } else {
       root.setAttribute('data-theme', state.settings.themeMode);
     }
-    document.title = `${t('appName')} · DayPulse`;
+    document.title = `${effectiveAppName()} · DayPulse`;
   }
 
   // =========================================================================
@@ -1029,6 +1154,10 @@
     timer.segmentStartMs = now;
     timer.targetEndMs = now + timer.remainingSec * 1000;
     haptic(18);
+    if (window.DayPulseAmbient && state.settings.ambientAutoPlay && state.settings.ambientSound !== 'off' && timer.mode === 'focus') {
+      window.DayPulseAmbient.setVolume(state.settings.ambientVolume);
+      window.DayPulseAmbient.play(state.settings.ambientSound);
+    }
     clearInterval(timer.intervalId);
     timer.intervalId = setInterval(() => syncTimerFromClock(), 250);
     render();
@@ -1046,12 +1175,18 @@
     timer.status = 'paused';
     clearInterval(timer.intervalId);
     timer.intervalId = null;
+    if (window.DayPulseAmbient && state.settings.ambientAutoPlay) {
+      window.DayPulseAmbient.stop();
+    }
     haptic(10);
     render();
   }
 
   function resetTimer() {
     configureTimer(timer.mode, Math.round(timer.plannedSec / 60));
+    if (window.DayPulseAmbient && state.settings.ambientAutoPlay) {
+      window.DayPulseAmbient.stop();
+    }
     haptic(10);
     render();
   }
@@ -1118,6 +1253,9 @@
 
     saveState();
     configureTimer(mode, plannedMinutes);
+    if (window.DayPulseAmbient && state.settings.ambientAutoPlay) {
+      window.DayPulseAmbient.stop();
+    }
     playChime('complete');
     haptic([20, 40, 30]);
 
@@ -1492,13 +1630,16 @@
         <h1 class="page-title">${esc(title)}</h1>
         ${activeTab === 'today' && !isToday ? `<button class="pill-link-btn" id="btn-back-today">${esc(t('backToday'))}</button>` : ''}
       </div>
-      <div>
-        ${activeTab === 'today' ? `<button class="icon-circle-btn" id="btn-add-habit" aria-label="${esc(t('newHabit'))}">${ICONS.plus}</button>` : ''}
+      <div class="top-bar-actions">
+        ${(activeTab === 'today' || activeTab === 'insights') ? `<button class="icon-circle-btn" id="btn-share-poster" aria-label="${esc(t('sharePoster'))}"><span style="width:18px;height:18px;display:inline-flex;">${ICONS.share}</span></button>` : ''}
+        ${activeTab === 'today' ? `<button class="icon-circle-btn" id="btn-add-habit" aria-label="${esc(t('newHabit'))}"><span style="width:19px;height:19px;display:inline-flex;">${ICONS.plus}</span></button>` : ''}
       </div>
     `;
 
     const backBtn = document.getElementById('btn-back-today');
     if (backBtn) backBtn.onclick = () => { selectedDayKey = toDayKey(new Date()); render(); };
+    const shareBtn = document.getElementById('btn-share-poster');
+    if (shareBtn) shareBtn.onclick = () => openSharePosterSheet(activeTab === 'insights' ? 'heatmap' : 'today');
     const addBtn = document.getElementById('btn-add-habit');
     if (addBtn) addBtn.onclick = () => openHabitEditor(null);
   }
@@ -1715,8 +1856,17 @@
       }
     }
 
-    container.innerHTML = ribbonHTML + heroHTML + filterHTML + groupsHTML;
+    const quoteHTML = state.settings.showDailyQuote ? `
+      <button class="quote-bar" id="daily-quote-btn" aria-label="Next Quote">
+        <span class="quote-mark">“</span>
+        <span style="flex:1;">${esc(getDailyQuote())}</span>
+      </button>
+    ` : '';
+
+    container.innerHTML = ribbonHTML + heroHTML + quoteHTML + filterHTML + groupsHTML;
     bindDayRibbon(container);
+    const qBtn = document.getElementById('daily-quote-btn');
+    if (qBtn) qBtn.onclick = () => { quoteOffset++; haptic(6); render(); };
     container.querySelectorAll('[data-filter]').forEach(btn => {
       btn.onclick = () => { todayFilter = btn.dataset.filter; haptic(6); render(); };
     });
@@ -1907,6 +2057,36 @@
         ` : ''}
       </div>
 
+      <div class="card ambient-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:13.5px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
+            <span style="width:16px;height:16px;display:inline-flex;color:var(--accent);">${state.settings.ambientSound === 'off' ? ICONS.volumeOff : ICONS.volumeOn}</span>
+            <span>${esc(t('ambientTitle'))}</span>
+          </span>
+        </div>
+        <div class="ambient-grid">
+          ${[
+            { id: 'off',   label: t('ambientOff'),   icon: ICONS.volumeOff },
+            { id: 'rain',  label: t('ambientRain'),  icon: ICONS.rain },
+            { id: 'ocean', label: t('ambientOcean'), icon: ICONS.waves },
+            { id: 'fire',  label: t('ambientFire'),  icon: ICONS.flame },
+            { id: 'cafe',  label: t('ambientCafe'),  icon: ICONS.coffee }
+          ].map(a => `
+            <button class="ambient-btn ${state.settings.ambientSound === a.id ? 'active' : ''}" data-ambient="${a.id}">
+              ${a.icon}
+              <span>${esc(a.label)}</span>
+            </button>
+          `).join('')}
+        </div>
+        ${state.settings.ambientSound !== 'off' ? `
+          <div class="volume-row">
+            <span>${esc(t('ambientVolume'))}</span>
+            <input type="range" id="ambient-vol-slider" class="volume-slider" min="0.05" max="1" step="0.05" value="${state.settings.ambientVolume}" />
+            <span class="tabular" style="width:36px;text-align:right;font-weight:600;">${Math.round(state.settings.ambientVolume * 100)}%</span>
+          </div>
+        ` : ''}
+      </div>
+
       <div class="section-header" style="margin-top:6px;">
         <span class="section-header-left">${ICONS.timer}<span>${esc(t('todayFocus'))}</span></span>
         <span class="tabular">${esc(t('totalMins', { n: todayMins }))}</span>
@@ -1968,6 +2148,31 @@
     if (rBtn) rBtn.onclick = () => resetTimer();
     const fBtn = document.getElementById('focus-finish-btn');
     if (fBtn) fBtn.onclick = () => finishTimerEarly();
+
+    container.querySelectorAll('[data-ambient]').forEach(btn => {
+      btn.onclick = () => {
+        const mode = btn.dataset.ambient;
+        state.settings.ambientSound = mode;
+        saveState();
+        haptic(8);
+        if (window.DayPulseAmbient) {
+          window.DayPulseAmbient.setVolume(state.settings.ambientVolume);
+          if (mode === 'off') window.DayPulseAmbient.stop();
+          else window.DayPulseAmbient.play(mode);
+        }
+        render();
+      };
+    });
+    const volSlider = document.getElementById('ambient-vol-slider');
+    if (volSlider) {
+      volSlider.oninput = () => {
+        state.settings.ambientVolume = Number(volSlider.value);
+        if (window.DayPulseAmbient) window.DayPulseAmbient.setVolume(state.settings.ambientVolume);
+        const pctEl = volSlider.nextElementSibling;
+        if (pctEl) pctEl.textContent = `${Math.round(state.settings.ambientVolume * 100)}%`;
+      };
+      volSlider.onchange = () => saveState();
+    }
   }
 
   // -------------------------------------------------------------------------
@@ -2193,6 +2398,39 @@
   function renderSettingsTab(container) {
     const s = state.settings;
     container.innerHTML = `
+      <button class="support-hero-card" id="btn-support-author">
+        <div class="habit-icon" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;width:48px;height:48px;">
+          ${ICONS.coffee}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:16px;font-weight:800;margin-bottom:3px;">${esc(t('supportHeroTitle'))}</div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.4;">${esc(t('supportHeroSub'))}</div>
+        </div>
+        <span style="width:18px;height:18px;color:var(--accent);flex-shrink:0;">${ICONS.chevronRight}</span>
+      </button>
+
+      <div class="settings-group">
+        <div class="settings-label">${esc(t('personalization'))}</div>
+        <div class="card settings-card">
+          <div class="setting-row" style="gap:10px;">
+            <span style="flex-shrink:0;">${esc(t('customAppNameLabel'))}</span>
+            <input id="set-app-name" class="field-input" style="max-width:190px;padding:7px 10px;font-size:14px;" placeholder="${esc(t('customAppNamePh'))}" value="${esc(s.customAppName || '')}" />
+          </div>
+          <div class="setting-row" style="gap:10px;">
+            <span style="flex-shrink:0;">${esc(t('displayNameLabel'))}</span>
+            <input id="set-display-name" class="field-input" style="max-width:190px;padding:7px 10px;font-size:14px;" placeholder="${esc(t('displayNamePh'))}" value="${esc(s.displayName || '')}" />
+          </div>
+          <div class="setting-row">
+            <span>${esc(t('showDailyQuote'))}</span>
+            <button class="switch ${s.showDailyQuote ? 'on' : ''}" data-switch="showDailyQuote" aria-label="Quote"></button>
+          </div>
+          <button class="setting-row-btn" id="btn-settings-poster">
+            <span class="setting-left"><span style="width:18px;height:18px;color:var(--accent);">${ICONS.share}</span>${esc(t('sharePoster'))}</span>
+            <span style="width:16px;height:16px;color:var(--subtle);">${ICONS.chevronRight}</span>
+          </button>
+        </div>
+      </div>
+
       <div class="settings-group">
         <div class="settings-label">${esc(t('appearance'))}</div>
         <div class="card settings-card">
@@ -2238,6 +2476,10 @@
           <div class="setting-row">
             <span>${esc(t('soundOn'))}</span>
             <button class="switch ${s.soundEnabled ? 'on' : ''}" data-switch="soundEnabled" aria-label="Sound"></button>
+          </div>
+          <div class="setting-row">
+            <span>${esc(t('ambientAuto'))}</span>
+            <button class="switch ${s.ambientAutoPlay ? 'on' : ''}" data-switch="ambientAutoPlay" aria-label="Ambient Auto"></button>
           </div>
         </div>
       </div>
@@ -2286,11 +2528,29 @@
           </a>
           <div class="setting-row">
             <span>DayPulse PWA</span>
-            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.0.0 (Free)</span>
+            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.1.0 (Free)</span>
           </div>
         </div>
       </div>
     `;
+
+    document.getElementById('btn-support-author').onclick = () => openSupportAuthorSheet();
+    document.getElementById('btn-settings-poster').onclick = () => openSharePosterSheet('today');
+    const appNameInput = document.getElementById('set-app-name');
+    if (appNameInput) {
+      appNameInput.onchange = () => {
+        state.settings.customAppName = appNameInput.value.trim();
+        saveState();
+        applyTheme();
+      };
+    }
+    const dispNameInput = document.getElementById('set-display-name');
+    if (dispNameInput) {
+      dispNameInput.onchange = () => {
+        state.settings.displayName = dispNameInput.value.trim();
+        saveState();
+      };
+    }
 
     container.querySelectorAll('[data-lang]').forEach(b => {
       b.onclick = () => { state.settings.lang = b.dataset.lang; saveState(); render(); };
@@ -2752,6 +3012,213 @@
       </div>
     `;
     openSheet(t('privacyPolicy'), '', body);
+  }
+
+  function openSharePosterSheet(defaultTemplate = 'today') {
+    let tpl = defaultTemplate;
+    let style = 'midnight';
+    let lastDataUrl = '';
+    const offCanvas = document.createElement('canvas');
+
+    const buildPayload = () => {
+      const today = new Date();
+      const todayStart = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const selDate = fromDayKey(selectedDayKey);
+      const activeHabits = state.habits.filter(h => !h.isArchived);
+      const summary = dailySummary(selDate);
+      const theme = THEMES[state.settings.accent] || THEMES.coral;
+
+      const trend7 = [];
+      for (let i = 6; i >= 0; i--) trend7.push(dailySummary(addDays(todayStart, -i)));
+      const wSched = trend7.reduce((s, d) => s + d.scheduled, 0);
+      const wDone = trend7.reduce((s, d) => s + d.completed, 0);
+      const weeklyRatePct = wSched > 0 ? Math.round((wDone / wSched) * 100) : 0;
+      const weeklyFocus = trend7.reduce((s, d) => s + d.focusMinutes, 0);
+
+      const scheduled = activeHabits.filter(h => isScheduled(h, selDate));
+      const habitItems = scheduled.map(h => {
+        const val = logValue(h, selectedDayKey);
+        const target = effectiveTarget(h);
+        const done = val >= target;
+        const streak = currentStreak(h, today);
+        const progressLabel = h.goalType === 'checkOff'
+          ? (done ? t('done') : t(h.timeOfDay || 'anytime'))
+          : `${val} / ${target} ${habitUnit(h)}`;
+        return {
+          title: h.title,
+          colorHex: h.colorHex || theme.hex,
+          completed: done,
+          streak,
+          progressLabel
+        };
+      });
+
+      return {
+        template: tpl,
+        style,
+        lang: currentLang(),
+        appDisplayName: `${effectiveAppName()} · DayPulse`,
+        userName: (state.settings.displayName || '').trim(),
+        dateLabel: selDate.toLocaleDateString(currentLang() === 'zh' ? 'zh-CN' : 'en-US', { year: 'numeric', month: 'short', day: 'numeric' }),
+        accentHex: theme.hex,
+        accentHex2: theme.hex2,
+        todayRatio: summary.ratio,
+        todayCompleted: summary.completed,
+        todayScheduled: summary.scheduled,
+        todayFocusMinutes: summary.focusMinutes,
+        bestCurrentStreak: activeHabits.reduce((m, h) => Math.max(m, currentStreak(h, today)), 0),
+        habits: habitItems,
+        weeklyRatePct,
+        bestLongestStreak: activeHabits.reduce((m, h) => Math.max(m, longestStreak(h, today)), 0),
+        weeklyFocusFormatted: formatDuration(weeklyFocus),
+        totalCheckins: activeHabits.reduce((s, h) => s + completedDaySet(h).size, 0),
+        heatmapCells: buildHeatmap(15),
+        quote: getDailyQuote()
+      };
+    };
+
+    const renderModal = () => {
+      const body = `
+        <div class="segmented-3" style="grid-template-columns:repeat(2,1fr);">
+          <button class="seg-btn ${tpl === 'today' ? 'active' : ''}" data-ptpl="today" style="${tpl === 'today' ? 'background:var(--accent);' : ''}">${esc(t('posterToday'))}</button>
+          <button class="seg-btn ${tpl === 'heatmap' ? 'active' : ''}" data-ptpl="heatmap" style="${tpl === 'heatmap' ? 'background:var(--accent);' : ''}">${esc(t('posterHeatmap'))}</button>
+        </div>
+
+        <div class="segmented-3">
+          ${[
+            ['midnight', t('styleMidnight')],
+            ['coral', t('styleCoral')],
+            ['pure', t('stylePure')]
+          ].map(([id, lbl]) => `
+            <button class="seg-btn ${style === id ? 'active' : ''}" data-pstyle="${id}" style="${style === id ? 'background:var(--accent);' : ''}">${esc(lbl)}</button>
+          `).join('')}
+        </div>
+
+        <div class="poster-preview-wrap">
+          <img id="poster-preview-img" class="poster-preview-img" alt="Share Poster" />
+        </div>
+
+        <button class="primary-cta" id="btn-save-poster" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));">
+          <span style="width:18px;height:18px;display:inline-flex;">${ICONS.share}</span>
+          <span>${esc(t('saveOrSharePoster'))}</span>
+        </button>
+
+        <div class="poster-tip">${esc(t('posterLongPressTip'))}</div>
+      `;
+
+      openSheet(t('sharePoster'), '', body, async (sheet) => {
+        sheet.querySelectorAll('[data-ptpl]').forEach(b => b.onclick = () => { tpl = b.dataset.ptpl; haptic(6); renderModal(); });
+        sheet.querySelectorAll('[data-pstyle]').forEach(b => b.onclick = () => { style = b.dataset.pstyle; haptic(6); renderModal(); });
+
+        if (window.DayPulsePoster) {
+          await window.DayPulsePoster.render(offCanvas, buildPayload());
+          lastDataUrl = offCanvas.toDataURL('image/png');
+          const img = sheet.querySelector('#poster-preview-img');
+          if (img) img.src = lastDataUrl;
+        }
+
+        const saveBtn = sheet.querySelector('#btn-save-poster');
+        if (saveBtn) {
+          saveBtn.onclick = async () => {
+            if (!lastDataUrl) return;
+            const filename = `DayPulse-${tpl}-${selectedDayKey}.png`;
+            try {
+              const res = await fetch(lastDataUrl);
+              const blob = await res.blob();
+              const file = new File([blob], filename, { type: 'image/png' });
+              if (navigator.canShare && navigator.canShare({ files: [file] })) {
+                await navigator.share({ files: [file], title: `${effectiveAppName()} · DayPulse` });
+                return;
+              }
+            } catch {}
+            const a = document.createElement('a');
+            a.href = lastDataUrl;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            showToast(t('posterSaved'));
+          };
+        }
+      });
+    };
+
+    renderModal();
+  }
+
+  function openSupportAuthorSheet() {
+    let channel = 'wechat';
+
+    const renderTipSheet = () => {
+      const isWechat = channel === 'wechat';
+      const channelName = isWechat ? t('wechatPay') : t('alipay');
+      const qrPath = isWechat ? CREATOR_CONFIG.wechatQR : CREATOR_CONFIG.alipayQR;
+      const qrFile = isWechat ? 'wechat-pay.png' : 'alipay.png';
+      const brandColor = isWechat ? '#07C160' : '#1677FF';
+
+      const body = `
+        <div class="card" style="font-size:14px;line-height:1.65;color:var(--muted);">
+          ${esc(t('supportStory'))}
+        </div>
+
+        <div class="segmented-3" style="grid-template-columns:repeat(2,1fr);">
+          <button class="seg-btn ${isWechat ? 'active' : ''}" data-tip-ch="wechat" style="${isWechat ? 'background:#07C160;' : ''}">${esc(t('wechatPay'))}</button>
+          <button class="seg-btn ${!isWechat ? 'active' : ''}" data-tip-ch="alipay" style="${!isWechat ? 'background:#1677FF;' : ''}">${esc(t('alipay'))}</button>
+        </div>
+
+        <div class="card qr-frame-box">
+          <div class="qr-slot" style="border-color:${hexAlpha(brandColor, 0.35)};">
+            <img id="tip-qr-img" src="${qrPath}" alt="${esc(channelName)}" />
+            <div id="tip-qr-placeholder" class="qr-placeholder hidden">
+              <div style="width:42px;height:42px;color:${brandColor};">${ICONS.coffee}</div>
+              <div style="font-size:14px;font-weight:800;color:#111827;">${esc(t('qrSlotTitle', { channel: channelName }))}</div>
+              <div style="font-size:11.5px;color:#6B7280;line-height:1.45;">${esc(t('qrSlotSub', { file: qrFile }))}</div>
+            </div>
+          </div>
+          <div style="font-size:13px;font-weight:700;color:${brandColor};">${esc(channelName)}</div>
+        </div>
+
+        ${CREATOR_CONFIG.externalTipUrl ? `
+          <a class="primary-cta" href="${esc(CREATOR_CONFIG.externalTipUrl)}" target="_blank" rel="noopener" style="text-decoration:none;background:linear-gradient(135deg,var(--accent),var(--accent-2));">
+            ${esc(t('supportHeroTitle'))} ↗
+          </a>
+        ` : ''}
+
+        <button class="card setting-row-btn" id="btn-copy-app-link" style="justify-content:center;font-weight:700;color:var(--accent);">
+          <span style="width:17px;height:17px;display:inline-flex;">${ICONS.share}</span>
+          <span>${esc(t('copyShareLink'))}</span>
+        </button>
+      `;
+
+      openSheet(t('supportSheetTitle'), '', body, (sheet) => {
+        sheet.querySelectorAll('[data-tip-ch]').forEach(b => {
+          b.onclick = () => { channel = b.dataset.tipCh; haptic(6); renderTipSheet(); };
+        });
+
+        const img = sheet.querySelector('#tip-qr-img');
+        const ph = sheet.querySelector('#tip-qr-placeholder');
+        if (img && ph) {
+          img.onerror = () => {
+            img.classList.add('hidden');
+            ph.classList.remove('hidden');
+          };
+        }
+
+        const copyBtn = sheet.querySelector('#btn-copy-app-link');
+        if (copyBtn) {
+          copyBtn.onclick = async () => {
+            try {
+              await navigator.clipboard.writeText(CREATOR_CONFIG.appUrl);
+              showToast(t('linkCopied'));
+            } catch {
+              prompt('URL:', CREATOR_CONFIG.appUrl);
+            }
+          };
+        }
+      });
+    };
+
+    renderTipSheet();
   }
 
   // =========================================================================
