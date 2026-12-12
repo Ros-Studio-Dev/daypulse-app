@@ -17,11 +17,12 @@
     gold:    { hex: '#D97706', hex2: '#FCD34D', soft: 'rgba(217,119,6,0.15)',  zh: '曜石金', en: 'Gold' }
   };
 
-  // Optional creator tip links (drop assets/wechat-pay.png & assets/alipay.png to display your real QR codes automatically)
+  // Creator tip configuration
   const CREATOR_CONFIG = {
     appUrl: 'https://wxy17363718920-a11y.github.io/daypulse-app/',
     wechatQR: 'assets/wechat-pay.png',
     alipayQR: 'assets/alipay.png',
+    hasAlipay: false, // Set to true after adding assets/alipay.png
     externalTipUrl: '' // e.g. https://afdian.com/a/yourname
   };
 
@@ -276,6 +277,8 @@
       supportStory: '「日律」目前 100% 免费、零广告、纯本地运行。如果它帮助你养成了好习惯，欢迎请作者喝杯咖啡，助力早日凑齐苹果开发者年费正式上架 App Store！',
       wechatPay: '微信赞赏',
       alipay: '支付宝',
+      qrScanHintWechat: '微信长按识别或截图扫一扫即可赞赏',
+      qrScanHintAlipay: '截图后在支付宝扫一扫即可赞赏',
       qrSlotTitle: '{channel}赞赏码预留位',
       qrSlotSub: '放入 web-pwa/assets/{file} 后将自动展示你的真实收款码',
       copyShareLink: '复制应用网址，分享给朋友',
@@ -456,6 +459,8 @@
       supportStory: 'DayPulse is built independently — 100% free, zero ads, and private on-device. Every coffee helps keep improving it and fund the official Apple App Store launch!',
       wechatPay: 'WeChat Pay',
       alipay: 'Alipay',
+      qrScanHintWechat: 'Long-press in WeChat or screenshot & scan to support',
+      qrScanHintAlipay: 'Screenshot & scan with Alipay to support',
       qrSlotTitle: '{channel} QR Placeholder',
       qrSlotSub: 'Drop web-pwa/assets/{file} to display your live QR code automatically.',
       copyShareLink: 'Copy App Link & Share with Friends',
@@ -2528,7 +2533,7 @@
           </a>
           <div class="setting-row">
             <span>DayPulse PWA</span>
-            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.1.0 (Free)</span>
+            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.1.1 (Free)</span>
           </div>
         </div>
       </div>
@@ -3161,13 +3166,15 @@
           ${esc(t('supportStory'))}
         </div>
 
-        <div class="segmented-3" style="grid-template-columns:repeat(2,1fr);">
-          <button class="seg-btn ${isWechat ? 'active' : ''}" data-tip-ch="wechat" style="${isWechat ? 'background:#07C160;' : ''}">${esc(t('wechatPay'))}</button>
-          <button class="seg-btn ${!isWechat ? 'active' : ''}" data-tip-ch="alipay" style="${!isWechat ? 'background:#1677FF;' : ''}">${esc(t('alipay'))}</button>
-        </div>
+        ${CREATOR_CONFIG.hasAlipay ? `
+          <div class="segmented-3" style="grid-template-columns:repeat(2,1fr);">
+            <button class="seg-btn ${isWechat ? 'active' : ''}" data-tip-ch="wechat" style="${isWechat ? 'background:#07C160;' : ''}">${esc(t('wechatPay'))}</button>
+            <button class="seg-btn ${!isWechat ? 'active' : ''}" data-tip-ch="alipay" style="${!isWechat ? 'background:#1677FF;' : ''}">${esc(t('alipay'))}</button>
+          </div>
+        ` : ''}
 
         <div class="card qr-frame-box">
-          <div class="qr-slot" style="border-color:${hexAlpha(brandColor, 0.35)};">
+          <div class="qr-slot" style="width:248px;height:248px;border-color:${hexAlpha(brandColor, 0.35)};">
             <img id="tip-qr-img" src="${qrPath}" alt="${esc(channelName)}" />
             <div id="tip-qr-placeholder" class="qr-placeholder hidden">
               <div style="width:42px;height:42px;color:${brandColor};">${ICONS.coffee}</div>
@@ -3175,7 +3182,8 @@
               <div style="font-size:11.5px;color:#6B7280;line-height:1.45;">${esc(t('qrSlotSub', { file: qrFile }))}</div>
             </div>
           </div>
-          <div style="font-size:13px;font-weight:700;color:${brandColor};">${esc(channelName)}</div>
+          <div style="font-size:14px;font-weight:800;color:${brandColor};">${esc(channelName)}</div>
+          <div style="font-size:12px;color:var(--muted);text-align:center;">${esc(isWechat ? t('qrScanHintWechat') : t('qrScanHintAlipay'))}</div>
         </div>
 
         ${CREATOR_CONFIG.externalTipUrl ? `

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daypulse-pwa-v1.1.0';
+const CACHE_NAME = 'daypulse-pwa-v1.1.1';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
@@ -11,7 +11,8 @@ const PRECACHE_ASSETS = [
   './icons/icon-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon.png',
-  './icons/app-qr.png'
+  './icons/app-qr.png',
+  './assets/wechat-pay.png'
 ];
 
 self.addEventListener('install', (event) => {
