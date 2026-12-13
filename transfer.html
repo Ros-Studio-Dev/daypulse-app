@@ -13,7 +13,7 @@ const count=s=>s.habits.length+' 个习惯，'+s.habits.reduce((n,h)=>n+h.logs.l
 document.querySelector('#summary').textContent=raw?count(JSON.parse(raw)):'当前站点没有记录';
 document.querySelector('#copy').disabled=!raw;
 document.querySelector('#copy').onclick=async()=>{
- try{await navigator.clipboard.writeText('DayPulse-local:'+raw);output.textContent='已复制，请在新站点恢复。'}catch{field.value='DayPulse-local:'+raw;field.select();output.textContent='请手动复制选中的内容。'}
+ field.value='DayPulse-local:'+raw;try{await navigator.clipboard.writeText('DayPulse-local:'+raw);output.textContent='已复制，请在新站点恢复。'}catch{field.value='DayPulse-local:'+raw;field.select();output.textContent='请手动复制选中的内容。'}
 };
 document.querySelector('#restore').onclick=()=>{
  if(localStorage.getItem(key)!==null){output.textContent='已有本地数据，已停止以防覆盖。';return}
