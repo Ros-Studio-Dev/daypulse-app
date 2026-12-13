@@ -23,7 +23,7 @@
 
   // Creator tip configuration
   const CREATOR_CONFIG = {
-    appUrl: 'https://wxy17363718920-a11y.github.io/daypulse-app/',
+    appUrl: 'https://ros-studio-dev.github.io/daypulse-app/',
     wechatQR: 'assets/wechat-pay.png',
     alipayQR: 'assets/alipay.png',
     hasAlipay: false, // Set to true after adding assets/alipay.png
@@ -1394,7 +1394,7 @@
     const dto = {
       schemaVersion: 1,
       exportedAt: new Date().toISOString(),
-      appVersion: '1.2.0-pwa',
+      appVersion: '1.2.1-pwa',
       habits: state.habits.map(h => ({
         id: h.id,
         title: h.title,
@@ -2616,13 +2616,13 @@
             <span class="setting-left"><span style="width:18px;height:18px;color:#10B981;">${ICONS.shield}</span>${esc(t('privacyPolicy'))}</span>
             <span style="width:16px;height:16px;color:var(--subtle);">${ICONS.chevronRight}</span>
           </button>
-          <a class="setting-row-btn" href="https://wxy17363718920-a11y.github.io/daypulse-support/support.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+          <a class="setting-row-btn" href="https://ros-studio-dev.github.io/daypulse-support/support.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
             <span class="setting-left"><span style="width:18px;height:18px;color:var(--accent);">${ICONS.link}</span>${esc(t('onlineSupport'))}</span>
             <span style="width:16px;height:16px;color:var(--subtle);">${ICONS.chevronRight}</span>
           </a>
           <div class="setting-row">
             <span>DayPulse PWA</span>
-            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.2.0 (Free)</span>
+            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.2.1 (Free)</span>
           </div>
         </div>
       </div>
@@ -3105,7 +3105,7 @@
           <span>${esc(t('privacyPolicy'))}</span>
         </div>
         <p style="margin:0;color:var(--muted);">${esc(t('privacySummary'))}</p>
-        <a href="https://wxy17363718920-a11y.github.io/daypulse-support/privacy-policy.html" target="_blank" rel="noopener"
+        <a href="https://ros-studio-dev.github.io/daypulse-support/privacy-policy.html" target="_blank" rel="noopener"
           style="color:var(--accent);font-weight:600;text-decoration:none;margin-top:4px;">
           ${esc(t('privacyPolicy'))} ↗
         </a>
