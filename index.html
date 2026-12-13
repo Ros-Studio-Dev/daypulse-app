@@ -2,7 +2,7 @@
 <html lang="zh-Hans">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>日律 · DayPulse</title>
   <meta name="description" content="极简习惯打卡、联动番茄专注与 15 周活动热力图 — 100% 本地隐私、离线可用" />
   <meta name="theme-color" content="#FF6B4A" media="(prefers-color-scheme: light)" />
@@ -20,6 +20,8 @@
 </head>
 <body>
   <div id="app" class="app-shell">
+    <button id="update-ready" hidden></button>
+    <div id="storage-warning" hidden role="alert"></div>
     <!-- Onboarding Overlay -->
     <div id="onboarding-root" class="onboarding-root hidden"></div>
 
@@ -27,6 +29,7 @@
     <div id="main-shell" class="main-shell hidden">
       <header class="top-bar" id="top-bar"></header>
 
+      <button id="demo-banner" hidden></button>
       <!-- Install PWA subtle banner (mobile browser only, dismissible) -->
       <div id="install-banner" class="install-banner hidden"></div>
 

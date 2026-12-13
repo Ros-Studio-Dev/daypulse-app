@@ -4,6 +4,10 @@
   // =========================================================================
   // Constants & Themes
   // =========================================================================
+  const params = new URLSearchParams(location.search);
+  const preview = params.get('demo') === '1';
+  let storedRaw = null;
+  let storageBlocked = false;
   const STORAGE_KEY = 'daypulse.pwa.state.v1';
 
   const THEMES = {
@@ -134,7 +138,7 @@
       newHabit: '新建习惯',
       editHabit: '编辑习惯',
       addStarters: '一键添加推荐习惯',
-      loadDemo: '加载 15 周演示数据',
+      loadDemo: '预览 15 周演示数据（不影响记录）',
       filterEmptyDone: '还没有已完成的习惯',
       filterEmptyPending: '这一天的任务已全部完成！',
       checkOff: '打卡完成',
@@ -238,7 +242,6 @@
       skip: '跳过',
       demoQuickStart: '先用 15 周演示数据体验',
       confirmErase: '确定永久清空所有习惯和专注记录吗？建议先导出 JSON 备份。',
-      confirmDemo: '加载 15 周演示数据将替换当前记录，继续吗？',
       confirmDeleteHabit: '确定永久删除该习惯及所有历史打卡吗？',
       backupExported: 'JSON 备份已导出',
       csvExported: 'CSV 报表已导出',
@@ -316,7 +319,7 @@
       newHabit: 'New Habit',
       editHabit: 'Edit Habit',
       addStarters: 'Add 3 Starters',
-      loadDemo: 'Load 15-Week Sample Data',
+      loadDemo: 'Preview 15 weeks of sample data',
       filterEmptyDone: 'No completed habits yet',
       filterEmptyPending: 'Everything done for this day!',
       checkOff: 'Check-off',
@@ -420,7 +423,6 @@
       skip: 'Skip',
       demoQuickStart: 'Try with 15-Week Sample Data',
       confirmErase: 'Permanently erase all habits and focus sessions? Export a JSON backup first.',
-      confirmDemo: 'Load 15-week sample data? This replaces current entries.',
       confirmDeleteHabit: 'Permanently delete this habit and all its logs?',
       backupExported: 'JSON backup exported',
       csvExported: 'CSV report exported',
@@ -504,7 +506,8 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      if (preview) return defaultState();
+      const raw = storedRaw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return defaultState();
       const parsed = JSON.parse(raw);
       const base = defaultState();
@@ -516,6 +519,7 @@
         focusSessions: Array.isArray(parsed.focusSessions) ? parsed.focusSessions : []
       };
     } catch {
+      storageBlocked = true;
       return defaultState();
     }
   }
@@ -524,9 +528,18 @@
 
   function saveState() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      if (preview) return true;
+      if (storageBlocked || localStorage.getItem(STORAGE_KEY) !== storedRaw) {
+        throw new Error('Storage unavailable or changed in another window');
+      }
+      state.activeTimer = timer.status === 'idle' ? null : { ...timer, intervalId: null };
+      const raw = JSON.stringify(state);
+      localStorage.setItem(STORAGE_KEY, raw);
+      storedRaw = raw;
+      return true;
     } catch (e) {
-      console.warn('Storage error:', e);
+      showStorageWarning();
+      return false;
     }
   }
 
@@ -668,6 +681,14 @@
   }
 
   let toastTimer = null;
+  function showStorageWarning() {
+    const warning = document.getElementById('storage-warning');
+    warning.hidden = false;
+    warning.textContent = currentLang() === 'zh'
+      ? '未能保存，存储不可用或其他窗口已修改记录。请先导出备份，再刷新。'
+      : 'Unsaved changes. Storage unavailable or changed elsewhere. Export a backup before reloading.';
+  }
+
   function showToast(message) {
     const el = document.getElementById('toast');
     el.textContent = message;
@@ -1141,6 +1162,22 @@
     timer.segmentStartMs = null;
   }
 
+  function restoreTimer() {
+    const saved = state.activeTimer;
+    if (!saved || !['running','paused'].includes(saved.status) ||
+        !['focus','shortBreak','longBreak'].includes(saved.mode) ||
+        !Number.isFinite(saved.plannedSec) || saved.plannedSec < 60 ||
+        !Number.isFinite(saved.remainingSec) || saved.remainingSec <= 0 ||
+        !Number.isFinite(saved.accumulatedSec) ||
+        (saved.status === 'running' && !Number.isFinite(saved.targetEndMs))) return;
+    Object.assign(timer, saved, { intervalId: null });
+    activeTab = 'focus';
+    if (timer.status === 'running') {
+      timer.intervalId = setInterval(syncTimerFromClock, 250);
+      syncTimerFromClock();
+    }
+  }
+
   function timerElapsedSec() {
     if (timer.status === 'idle') return 0;
     if (timer.status === 'paused') return timer.accumulatedSec;
@@ -1158,6 +1195,7 @@
     timer.status = 'running';
     timer.segmentStartMs = now;
     timer.targetEndMs = now + timer.remainingSec * 1000;
+    saveState();
     haptic(18);
     if (window.DayPulseAmbient && state.settings.ambientAutoPlay && state.settings.ambientSound !== 'off' && timer.mode === 'focus') {
       window.DayPulseAmbient.setVolume(state.settings.ambientVolume);
@@ -1178,6 +1216,7 @@
     timer.segmentStartMs = null;
     timer.targetEndMs = null;
     timer.status = 'paused';
+    saveState();
     clearInterval(timer.intervalId);
     timer.intervalId = null;
     if (window.DayPulseAmbient && state.settings.ambientAutoPlay) {
@@ -1189,6 +1228,7 @@
 
   function resetTimer() {
     configureTimer(timer.mode, Math.round(timer.plannedSec / 60));
+    saveState();
     if (window.DayPulseAmbient && state.settings.ambientAutoPlay) {
       window.DayPulseAmbient.stop();
     }
@@ -1197,6 +1237,8 @@
   }
 
   function finishTimerEarly() {
+    syncTimerFromClock();
+    if (timer.status === 'idle') return;
     const elapsed = Math.max(timerElapsedSec(), timer.plannedSec - timer.remainingSec);
     if (elapsed < 60) {
       resetTimer();
@@ -1207,10 +1249,9 @@
 
   function syncTimerFromClock() {
     if (timer.status !== 'running' || !timer.targetEndMs) return;
-    const rem = Math.ceil((timer.targetEndMs - Date.now()) / 1000);
+    const rem = Math.min(timer.remainingSec, Math.ceil((timer.targetEndMs - Date.now()) / 1000));
     if (rem <= 0) {
-      const elapsed = Math.max(timer.plannedSec, timerElapsedSec());
-      completeTimerSession(elapsed, new Date(Math.min(Date.now(), timer.targetEndMs)));
+      completeTimerSession(timer.plannedSec, new Date(timer.targetEndMs));
     } else if (rem !== timer.remainingSec) {
       timer.remainingSec = rem;
       updateFocusDialOnly();
@@ -1256,8 +1297,8 @@
       }
     }
 
-    saveState();
     configureTimer(mode, plannedMinutes);
+    saveState();
     if (window.DayPulseAmbient && state.settings.ambientAutoPlay) {
       window.DayPulseAmbient.stop();
     }
@@ -1353,7 +1394,7 @@
     const dto = {
       schemaVersion: 1,
       exportedAt: new Date().toISOString(),
-      appVersion: '1.0.0-pwa',
+      appVersion: '1.2.0-pwa',
       habits: state.habits.map(h => ({
         id: h.id,
         title: h.title,
@@ -1396,7 +1437,9 @@
       }))
     };
     downloadBlob(JSON.stringify(dto, null, 2), `DayPulse-Backup-${toDayKey(new Date())}.json`, 'application/json');
-    showToast(t('backupExported'));
+    state.lastExport = Date.now();
+    if (saveState()) showToast(t('backupExported'));
+    render();
   }
 
   function exportCSV() {
@@ -1443,14 +1486,35 @@
       try {
         const dto = JSON.parse(String(reader.result));
         if (!dto || !Array.isArray(dto.habits)) throw new Error('Invalid');
-        const existingHabitIds = new Set(state.habits.map(h => h.id));
-        const existingSessionIds = new Set(state.focusSessions.map(s => s.id));
-        let hCount = 0, sCount = 0;
+        if (dto.focusSessions != null && !Array.isArray(dto.focusSessions)) throw new Error('Invalid sessions');
+        const next = { ...state, habits: [...state.habits], focusSessions: [...state.focusSessions] };
+        const habitIndex = new Map(next.habits.map((h, i) => [h.id, i]));
+        const existingSessionIds = new Set(next.focusSessions.map(s => s.id));
+        let hCount = 0, sCount = 0, logCount = 0;
 
         for (const item of dto.habits) {
-          if (existingHabitIds.has(item.id)) continue;
+          if (typeof item.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(item.id) ||
+              typeof item.title !== 'string' || (item.colorHex && !/^#?[a-fA-F0-9]{6}$/.test(item.colorHex)) ||
+              (item.logs != null && (!Array.isArray(item.logs) || item.logs.some(l =>
+                !l || !Number.isFinite(l.value) || typeof l.dayKey !== 'string'))) ||
+              (item.scheduledWeekdays != null && !Array.isArray(item.scheduledWeekdays))) throw new Error('Invalid habit');
+          if (habitIndex.has(item.id)) {
+            const index = habitIndex.get(item.id);
+            const current = next.habits[index];
+            const days = new Set(current.logs.map(log => log.dayKey));
+            const missing = [];
+            for (const log of item.logs || []) {
+              if (days.has(log.dayKey)) continue;
+              days.add(log.dayKey);
+              missing.push(log);
+            }
+            logCount += missing.length;
+            next.habits[index] = { ...current, logs: [...current.logs, ...missing] };
+            continue;
+          }
+          habitIndex.set(item.id, next.habits.length);
           const mappedIcon = ICONS[item.iconName] ? item.iconName : mapSFSymbolToIcon(item.iconName);
-          state.habits.push({
+          next.habits.push({
             id: item.id || uuid(),
             title: item.title || 'Habit',
             notes: item.notes || '',
@@ -1463,7 +1527,7 @@
             scheduleType: item.scheduleTypeRaw || item.scheduleType || 'daily',
             scheduledWeekdays: item.scheduledWeekdays || [1,2,3,4,5,6,7],
             weeklyTargetDays: item.weeklyTargetDays || 5,
-            sortOrder: item.sortOrder ?? state.habits.length,
+            sortOrder: item.sortOrder ?? next.habits.length,
             isArchived: !!item.isArchived,
             createdAt: item.createdAt || new Date().toISOString(),
             logs: Array.isArray(item.logs) ? item.logs : []
@@ -1473,7 +1537,10 @@
 
         for (const s of (dto.focusSessions || [])) {
           if (existingSessionIds.has(s.id)) continue;
-          state.focusSessions.push({
+          if (typeof s.id !== 'string' || typeof s.startedAt !== 'string' || !Number.isFinite(Date.parse(s.startedAt)) ||
+              !Number.isFinite(s.actualSeconds)) throw new Error('Invalid session');
+          existingSessionIds.add(s.id);
+          next.focusSessions.push({
             id: s.id || uuid(),
             startedAt: s.startedAt,
             endedAt: s.endedAt,
@@ -1489,15 +1556,19 @@
           sCount++;
         }
 
-        state.focusSessions.sort((a,b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
-        state.hasCompletedOnboarding = true;
-        saveState();
-        showToast(t('backupImported', { h: hCount, s: sCount }));
+        next.focusSessions.sort((a,b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
+        next.hasCompletedOnboarding = true;
+        const original = state;
+        state = next;
+        if (!saveState()) { state = original; return; }
+        showToast(t('backupImported', { h: hCount, s: sCount }) +
+          (logCount ? (currentLang() === 'zh' ? '，补回 ' + logCount + ' 条打卡' : ', restored ' + logCount + ' check-ins') : ''));
         render();
       } catch {
         showToast(t('invalidBackup'));
       }
     };
+    reader.onerror = () => showToast(t('invalidBackup'));
     reader.readAsText(file);
   }
 
@@ -1542,6 +1613,12 @@
 
     obRoot.classList.add('hidden');
     mainShell.classList.remove('hidden');
+    const banner = document.getElementById('demo-banner');
+    banner.hidden = !preview;
+    if (preview) {
+      banner.textContent = currentLang() === 'zh' ? '演示模式 · 更改不会保存　退出演示 ↗' : 'Demo · Changes are temporary　Exit ↗';
+      banner.onclick = () => location.assign(location.pathname);
+    }
     renderTopBar();
     renderInstallBanner();
     renderTabBar();
@@ -2400,6 +2477,17 @@
   // -------------------------------------------------------------------------
   // Tab 4: Settings
   // -------------------------------------------------------------------------
+  function backupStatus() {
+    const zh = currentLang() === 'zh';
+    const days = state.lastExport ? Math.floor((Date.now() - state.lastExport) / 86400000) : null;
+    const label = days === null ? (zh ? '尚未导出' : 'No export yet')
+      : new Date(state.lastExport).toLocaleDateString(zh ? 'zh-CN' : 'en-US');
+    const due = (days === null || days >= 7) && (state.habits.length || state.focusSessions.length);
+    return `<div class="backup-status"><strong>${zh ? '上次导出' : 'Last export'} · ${label}</strong>
+      <div>${zh ? '记录只保存在此浏览器。清理网站数据或换机前，请保存 JSON 文件。' : 'Records stay in this browser. Save a JSON file before clearing data or switching devices.'}</div>
+      ${due ? `<b>${zh ? '建议每周备份一次' : 'A weekly backup is recommended'}</b>` : ''}</div>`;
+  }
+
   function renderSettingsTab(container) {
     const s = state.settings;
     container.innerHTML = `
@@ -2491,6 +2579,7 @@
 
       <div class="settings-group">
         <div class="settings-label">${esc(t('dataBackup'))}</div>
+        ${backupStatus()}
         <div class="card settings-card">
           <button class="setting-row-btn" id="btn-install-app">
             <span class="setting-left"><span style="width:18px;height:18px;color:var(--accent);">${ICONS.phone}</span>${esc(t('installTitle'))}</span>
@@ -2512,7 +2601,7 @@
         <div class="settings-label">${esc(t('manageData'))}</div>
         <div class="card settings-card">
           <button class="setting-row-btn" id="btn-load-demo">
-            <span class="setting-left"><span style="width:18px;height:18px;color:#F59E0B;">${ICONS.sparkles}</span>${esc(t('loadDemo'))}</span>
+            <span class="setting-left"><span style="width:18px;height:18px;color:#F59E0B;">${ICONS.sparkles}</span>${preview ? (currentLang() === 'zh' ? '退出演示' : 'Exit demo') : esc(t('loadDemo'))}</span>
           </button>
           <button class="setting-row-btn danger" id="btn-erase-all">
             <span class="setting-left"><span style="width:18px;height:18px;">${ICONS.trash}</span>${esc(t('eraseAll'))}</span>
@@ -2533,7 +2622,7 @@
           </a>
           <div class="setting-row">
             <span>DayPulse PWA</span>
-            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.1.1 (Free)</span>
+            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.2.0 (Free)</span>
           </div>
         </div>
       </div>
@@ -2592,10 +2681,14 @@
     document.getElementById('btn-import-json').onclick = () => document.getElementById('json-import-input').click();
     document.getElementById('btn-export-csv').onclick = () => exportCSV();
     document.getElementById('btn-load-demo').onclick = () => {
-      if (confirm(t('confirmDemo'))) { seedDemoData(); render(); showToast('OK'); }
+      location.assign(preview ? location.pathname : '?demo=1&lang=' + currentLang());
     };
     document.getElementById('btn-erase-all').onclick = () => {
       if (confirm(t('confirmErase'))) {
+        configureTimer('focus');
+        timer.linkedHabitId = null;
+        window.DayPulseAmbient?.stop();
+        state.lastExport = null;
         state.habits = [];
         state.focusSessions = [];
         saveState();
@@ -2908,6 +3001,7 @@
         sheet.querySelector('#det-edit-btn').onclick = () => openHabitEditor(habit);
         sheet.querySelector('#det-focus-btn').onclick = () => {
           timer.linkedHabitId = habit.id;
+          if (timer.status !== 'idle') saveState();
           if (timer.status === 'idle') {
             configureTimer('focus', habit.goalType === 'minutes' ? Math.min(90, Math.max(5, effectiveTarget(habit))) : state.settings.focusMinutes);
           }
@@ -2958,6 +3052,7 @@
       sheet.querySelectorAll('[data-pick-link]').forEach(btn => {
         btn.onclick = () => {
           timer.linkedHabitId = btn.dataset.pickLink || null;
+          if (timer.status !== 'idle') saveState();
           closeSheet();
           render();
         };
@@ -3250,13 +3345,22 @@
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const wasControlled = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!wasControlled) return;
+        const update = document.getElementById('update-ready');
+        update.textContent = currentLang() === 'zh' ? '新版本已就绪，点此刷新' : 'Update ready · Tap to refresh';
+        update.hidden = false;
+        update.onclick = () => location.reload();
+      });
+      navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => {
+        showToast(currentLang() === 'zh' ? '离线缓存未就绪，请联网后刷新' : 'Offline cache unavailable. Reload when online.');
+      });
     });
   }
 
   // Support ?demo=1 URL param for instant showcase preview
-  const params = new URLSearchParams(location.search);
-  if (params.get('demo') === '1') {
+  if (preview) {
     seedDemoData();
     const tab = params.get('tab');
     if (['today','focus','insights','settings'].includes(tab)) activeTab = tab;
@@ -3270,5 +3374,15 @@
   }
 
   configureTimer('focus', state.settings.focusMinutes);
+  restoreTimer();
   render();
+  if (storageBlocked) showStorageWarning();
+  window.addEventListener('pageshow', syncTimerFromClock);
+  window.addEventListener('storage', event => {
+    if (!preview && (event.key === STORAGE_KEY || event.key === null) && event.newValue !== storedRaw) {
+      clearInterval(timer.intervalId);
+      window.DayPulseAmbient?.stop();
+      location.reload();
+    }
+  });
 })();
