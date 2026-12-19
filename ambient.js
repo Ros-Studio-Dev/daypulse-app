@@ -3,16 +3,23 @@
 
   /**
    * 100% offline procedural Web Audio ambient soundscape synthesizer.
-   * Modes: 'off' | 'rain' | 'ocean' | 'fire' | 'cafe'
+   * Free: single-track modes 'off' | 'rain' | 'ocean' | 'fire' | 'cafe'.
+   * Pro:  multi-track mixer (setMix) + gradual sleep fade-out timer (setSleepTimer).
    */
+  const TRACKS = ['rain', 'ocean', 'fire', 'cafe'];
+
   class AmbientSoundEngine {
     constructor() {
       this.ctx = null;
       this.masterGain = null;
-      this.activeNodes = [];
+      this.tracks = {};       // mode -> { gain, nodes, crackleTimer }
       this.currentMode = 'off';
+      this.mixWeights = { rain: 0, ocean: 0, fire: 0, cafe: 0 };
+      this.mixing = false;
       this.volume = 0.55;
-      this.crackleTimer = null;
+      this.sleepEndAt = 0;
+      this.sleepInterval = null;
+      this.sleepCallback = null;
     }
 
     ensureContext() {
@@ -63,47 +70,37 @@
       return buffer;
     }
 
-    stopNodes() {
-      if (this.crackleTimer) {
-        clearInterval(this.crackleTimer);
-        this.crackleTimer = null;
-      }
-      const nodes = this.activeNodes;
-      this.activeNodes = [];
-      nodes.forEach((n) => {
+    stopTrack(mode) {
+      const t = this.tracks[mode];
+      if (!t) return;
+      delete this.tracks[mode];
+      if (t.crackleTimer) clearInterval(t.crackleTimer);
+      t.nodes.forEach((n) => {
         try { if (n.stop) n.stop(); } catch {}
         try { n.disconnect(); } catch {}
       });
     }
 
-    setVolume(vol) {
-      this.volume = Math.max(0, Math.min(1, Number(vol) || 0));
-      if (this.ctx && this.masterGain && this.currentMode !== 'off') {
-        const now = this.ctx.currentTime;
-        this.masterGain.gain.cancelScheduledValues(now);
-        this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.45), now, 0.08);
-      }
+    stopNodes() {
+      Object.keys(this.tracks).forEach((m) => this.stopTrack(m));
     }
 
-    play(mode) {
-      if (!mode || mode === 'off') {
-        this.stop();
-        return;
+    ensureTrack(mode, initialWeight = 1) {
+      if (this.tracks[mode]) {
+        const now = this.ctx.currentTime;
+        this.tracks[mode].gain.gain.cancelScheduledValues(now);
+        this.tracks[mode].gain.gain.setTargetAtTime(Math.max(0.0001, initialWeight), now, 0.08);
+        return this.tracks[mode];
       }
-      if (!this.ensureContext()) return;
-
-      this.stopNodes();
-      this.currentMode = mode;
 
       const ctx = this.ctx;
-      const now = ctx.currentTime;
       const groupGain = ctx.createGain();
-      groupGain.gain.value = 1;
+      groupGain.gain.value = Math.max(0.0001, initialWeight);
       groupGain.connect(this.masterGain);
-      this.activeNodes.push(groupGain);
+      const nodes = [groupGain];
+      let crackleTimer = null;
 
       if (mode === 'rain') {
-        // Steady rain body
         const src = ctx.createBufferSource();
         src.buffer = this.createNoiseBuffer('pink', 5);
         src.loop = true;
@@ -120,9 +117,8 @@
         hp.connect(lp);
         lp.connect(groupGain);
         src.start();
-        this.activeNodes.push(src, hp, lp);
+        nodes.push(src, hp, lp);
 
-        // Soft distant rain rumble
         const lowSrc = ctx.createBufferSource();
         lowSrc.buffer = this.createNoiseBuffer('brown', 4);
         lowSrc.loop = true;
@@ -135,7 +131,7 @@
         lowF.connect(lowG);
         lowG.connect(groupGain);
         lowSrc.start();
-        this.activeNodes.push(lowSrc, lowF, lowG);
+        nodes.push(lowSrc, lowF, lowG);
 
       } else if (mode === 'ocean') {
         const src = ctx.createBufferSource();
@@ -150,7 +146,6 @@
         const waveGain = ctx.createGain();
         waveGain.gain.value = 0.55;
 
-        // Slow 7.5s wave swell LFO
         const lfo = ctx.createOscillator();
         lfo.type = 'sine';
         lfo.frequency.value = 0.13;
@@ -170,10 +165,9 @@
         waveGain.connect(groupGain);
         src.start();
         lfo.start();
-        this.activeNodes.push(src, filter, waveGain, lfo, lfoGainAmp, lfoFilterAmp);
+        nodes.push(src, filter, waveGain, lfo, lfoGainAmp, lfoFilterAmp);
 
       } else if (mode === 'fire') {
-        // Warm low hearth rumble
         const src = ctx.createBufferSource();
         src.buffer = this.createNoiseBuffer('brown', 5);
         src.loop = true;
@@ -188,11 +182,10 @@
         lp.connect(g);
         g.connect(groupGain);
         src.start();
-        this.activeNodes.push(src, lp, g);
+        nodes.push(src, lp, g);
 
-        // Organic wood crackle impulses
-        this.crackleTimer = setInterval(() => {
-          if (this.currentMode !== 'fire' || !this.ctx) return;
+        crackleTimer = setInterval(() => {
+          if (!this.tracks.fire || !this.ctx) return;
           if (Math.random() > 0.45) return;
           try {
             const dur = 0.015 + Math.random() * 0.025;
@@ -217,7 +210,6 @@
         }, 160);
 
       } else if (mode === 'cafe') {
-        // Warm muffled cafe room hum + gentle drift
         const src = ctx.createBufferSource();
         src.buffer = this.createNoiseBuffer('pink', 6);
         src.loop = true;
@@ -243,16 +235,130 @@
         driftGain.connect(groupGain);
         src.start();
         lfo.start();
-        this.activeNodes.push(src, bp, driftGain, lfo, lfoAmp);
+        nodes.push(src, bp, driftGain, lfo, lfoAmp);
       }
 
+      this.tracks[mode] = { gain: groupGain, nodes, crackleTimer };
+      return this.tracks[mode];
+    }
+
+    isActive() {
+      return this.currentMode !== 'off' || Object.keys(this.tracks).length > 0;
+    }
+
+    getEffectiveMasterGain() {
+      let fadeFactor = 1;
+      if (this.sleepEndAt > 0) {
+        const remainSec = Math.max(0, (this.sleepEndAt - Date.now()) / 1000);
+        if (remainSec <= 30) fadeFactor = remainSec / 30;
+      }
+      return Math.max(0.0001, this.volume * 0.45 * fadeFactor);
+    }
+
+    setVolume(vol) {
+      this.volume = Math.max(0, Math.min(1, Number(vol) || 0));
+      if (this.ctx && this.masterGain && this.isActive()) {
+        const now = this.ctx.currentTime;
+        this.masterGain.gain.cancelScheduledValues(now);
+        this.masterGain.gain.setTargetAtTime(this.getEffectiveMasterGain(), now, 0.08);
+      }
+    }
+
+    play(mode) {
+      if (!mode || mode === 'off') {
+        this.stop();
+        return;
+      }
+      if (!this.ensureContext()) return;
+      this.mixing = false;
+      this.stopNodes();
+      this.currentMode = mode;
+      this.ensureTrack(mode, 1);
+
+      const now = this.ctx.currentTime;
       this.masterGain.gain.cancelScheduledValues(now);
       this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
-      this.masterGain.gain.exponentialRampToValueAtTime(Math.max(0.001, this.volume * 0.45), now + 0.35);
+      this.masterGain.gain.exponentialRampToValueAtTime(Math.max(0.001, this.getEffectiveMasterGain()), now + 0.35);
+    }
+
+    /** Pro: Play multiple tracks simultaneously with independent weights (0..1). */
+    setMix(weights) {
+      const next = {};
+      let activeCount = 0;
+      for (const m of TRACKS) {
+        const v = Math.max(0, Math.min(1, Number((weights && weights[m]) || 0)));
+        next[m] = v;
+        if (v > 0.01) activeCount++;
+      }
+      this.mixWeights = next;
+
+      if (activeCount === 0) {
+        this.stop();
+        return;
+      }
+      if (!this.ensureContext()) return;
+
+      this.mixing = true;
+      this.currentMode = 'mix';
+      for (const m of TRACKS) {
+        if (next[m] > 0.01) this.ensureTrack(m, next[m]);
+        else this.stopTrack(m);
+      }
+
+      const now = this.ctx.currentTime;
+      this.masterGain.gain.cancelScheduledValues(now);
+      this.masterGain.gain.setTargetAtTime(this.getEffectiveMasterGain(), now, 0.12);
+    }
+
+    getMix() {
+      return { ...this.mixWeights };
+    }
+
+    /** Pro: Gradually fade out and stop ambient sound after N minutes (0 = cancel). */
+    setSleepTimer(minutes, onChange) {
+      this.cancelSleepTimer();
+      const mins = Number(minutes) || 0;
+      if (mins <= 0) return;
+      this.sleepEndAt = Date.now() + mins * 60000;
+      this.sleepCallback = typeof onChange === 'function' ? onChange : null;
+
+      this.sleepInterval = setInterval(() => {
+        const remainSec = Math.max(0, Math.ceil((this.sleepEndAt - Date.now()) / 1000));
+        if (remainSec <= 30 && this.ctx && this.masterGain && this.isActive()) {
+          this.masterGain.gain.setTargetAtTime(this.getEffectiveMasterGain(), this.ctx.currentTime, 0.2);
+        }
+        if (remainSec <= 0) {
+          const cb = this.sleepCallback;
+          this.cancelSleepTimer();
+          this.stop();
+          if (cb) cb(0, true);
+        } else if (this.sleepCallback) {
+          this.sleepCallback(remainSec, false);
+        }
+      }, 1000);
+    }
+
+    cancelSleepTimer() {
+      this.sleepEndAt = 0;
+      if (this.sleepInterval) {
+        clearInterval(this.sleepInterval);
+        this.sleepInterval = null;
+      }
+      this.sleepCallback = null;
+      if (this.ctx && this.masterGain && this.isActive()) {
+        this.masterGain.gain.setTargetAtTime(this.getEffectiveMasterGain(), this.ctx.currentTime, 0.1);
+      }
+    }
+
+    getSleepRemainingSec() {
+      if (!this.sleepEndAt) return 0;
+      return Math.max(0, Math.ceil((this.sleepEndAt - Date.now()) / 1000));
     }
 
     stop() {
       this.currentMode = 'off';
+      this.mixing = false;
+      this.cancelSleepTimer();
       if (this.ctx && this.masterGain) {
         const now = this.ctx.currentTime;
         this.masterGain.gain.cancelScheduledValues(now);

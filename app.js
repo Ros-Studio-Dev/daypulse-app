@@ -103,7 +103,11 @@
     volumeOff: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>',
     volumeOn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
     rain: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242"/><path d="M8 19v2M12 17v4M16 19v2"/></svg>',
-    waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>'
+    waves: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>',
+    crown: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18l-1.6-10-4.4 3.5L12 5 9 11.5 4.6 8 3 18zm1 2h16v2H4v-2z"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>',
+    cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H7a5 5 0 0 1-.5-9.98A7 7 0 0 1 20 11.5a4 4 0 0 1-2.5 7.5z"/></svg>',
+    sliders: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>'
   };
 
   const HABIT_ICON_KEYS = ['book','drop','flame','run','moon','leaf','heart','pen','laptop','dumbbell','coffee','sparkles','sunrise','sun','music','globe','bed','brain'];
@@ -291,7 +295,76 @@
       customAppNamePh: '默认：日律',
       displayNameLabel: '海报署名/昵称',
       displayNamePh: '例如：小宇的自律日常（可选）',
-      showDailyQuote: '首页显示每日一句'
+      showDailyQuote: '首页显示每日一句',
+      proHeroTitle: '解锁 日律 Pro（一次性买断）',
+      proHeroSub: '海报去水印/白标定制 · 多音轨混音与定时渐弱 · 加密云同步',
+      proActiveTitle: '已解锁 日律 Pro',
+      proActiveSub: '感谢支持独立开发，全部高级功能已永久激活',
+      proSheetTitle: '日律 Pro · 终身买断',
+      proBuyTagline: '一次付费 · 无自动续费 · 永久本地隐私 · 支持换机恢复',
+      proFeatPosterTitle: '海报去水印 & 白标品牌定制',
+      proFeatPosterSub: '移除底部水印、自定义落款与二维码、解锁极光/曜黑皮肤',
+      proFeatMixerTitle: '多音轨白噪音混音 & 定时渐弱',
+      proFeatMixerSub: '雨声/海浪/壁炉/咖啡馆自由叠加，结束前 30 秒平滑淡出',
+      proFeatSyncTitle: '端到端加密云同步（可选）',
+      proFeatSyncSub: '本地 AES-GCM 加密后同步至 Cloudflare，密码永不上传',
+      proBuyGlobal: '立即购买 Pro（全球卡 / 微信支付）',
+      proBuyDomestic: '购买兑换码（微信 / 支付宝）',
+      proCheckoutUnset: '请先在 web-pwa/license.js 的 PRO_CONFIG 中填写商品购买链接（如面包多 / 爱发电 / 发卡店）',
+      proPasteBtn: '一键粘贴',
+      proPastedToast: '已从剪贴板粘贴激活码',
+      proPasteDenied: '无法读取剪贴板，请长按输入框手动粘贴',
+      proActivateTitle: '输入激活码 / 恢复购买',
+      proCodePlaceholder: '粘贴 Dodo 许可证密钥或 DP1.xxx 离线激活码',
+      proErrNotFound: '未找到该许可证密钥，请检查是否完整复制',
+      proErrLimit: '该密钥已达设备激活上限，请先在旧设备解除激活',
+      proEmailPlaceholder: '购买邮箱（可选，云端核验用）',
+      proActivateBtn: '立即激活 / 恢复',
+      proActivatedToast: '恭喜！日律 Pro 已激活',
+      proDeactivateBtn: '解除当前设备激活',
+      proDeactivateConfirm: '确定解除此设备的 Pro 激活吗？之后仍可用激活码重新恢复。',
+      proErrInvalid: '激活码格式无效，请检查是否完整复制',
+      proErrSig: '激活码签名校验失败',
+      proErrExpired: '该激活码已过期',
+      proErrNoKey: '尚未配置公钥（请在 license.js 填入 publicKeySpki）',
+      proErrNoCloud: '尚未配置云端 API 地址（apiBaseUrl）',
+      proErrGeneric: '激活失败：{code}',
+      mixerToggle: '多音轨混音 & 定时渐弱',
+      sleepTimer: '定时渐弱关闭',
+      sleepOff: '不定时',
+      sleepRemaining: '剩余 {t} 后淡出',
+      sleepDone: '白噪音已平滑停止',
+      posterProSection: '品牌落款与水印定制',
+      posterHideWatermark: '隐藏底部宣传水印',
+      posterCustomTitlePh: '自定义标题（如：晨读共学营）',
+      posterCustomSubPh: '副标题/落款（可选）',
+      posterCustomTagPh: '底部角标（可选）',
+      posterUploadQR: '上传专属二维码',
+      posterResetQR: '恢复默认二维码',
+      posterQRReady: '已应用专属二维码',
+      posterQRTooBig: '图片请控制在 200KB 以内',
+      styleAurora: '极光',
+      styleObsidian: '曜黑',
+      cloudSyncTitle: '端到端加密云同步',
+      cloudSyncNotConfigured: '尚未接入 Cloudflare Worker（详见 cloud-sync/README.md）',
+      cloudPassPh: '设置同步加密口令（至少 6 位，仅本地记忆）',
+      cloudPushBtn: '加密上传备份',
+      cloudPullBtn: '从云端恢复',
+      cloudPushed: '已加密上传至云端（v{v}）',
+      cloudPulled: '已从云端解密并合并备份',
+      cloudEmpty: '云端暂无备份',
+      cloudErrPass: '口令长度至少 6 位，或解密口令不正确',
+      cloudErrConflict: '云端有更新版本（v{v}），请先拉取合并',
+      cloudLastSync: '上次同步：{t}',
+      cnPayWechat: '微信支付',
+      cnPayAlipay: '支付宝支付',
+      cnPayWaiting: '请使用{ch}扫描二维码完成支付，付款后自动解锁…',
+      cnPayOrderNo: '订单号：{no}',
+      cnPaySuccess: '支付成功！日律 Pro 已自动解锁',
+      cnPayNotReady: '尚未配置官方商户后端（apiBaseUrl）。若暂未办理营业执照，可先在 license.js 填写面包多/爱发电链接',
+      cnPayOpenLink: '打开支付链接',
+      termsLink: '用户协议与退款政策',
+      pricingLink: '产品定价与交付说明'
     },
     en: {
       appName: 'DayPulse',
@@ -472,7 +545,76 @@
       customAppNamePh: 'Default: DayPulse',
       displayNameLabel: 'Poster Display Name',
       displayNamePh: 'e.g. Alex (optional)',
-      showDailyQuote: 'Show Daily Quote on Today'
+      showDailyQuote: 'Show Daily Quote on Today',
+      proHeroTitle: 'Unlock DayPulse Pro (One-Time)',
+      proHeroSub: 'Watermark-free white-label posters · Audio mixer & sleep timer · Encrypted sync',
+      proActiveTitle: 'DayPulse Pro Active',
+      proActiveSub: 'Thank you for supporting indie dev. All Pro features are unlocked.',
+      proSheetTitle: 'DayPulse Pro · Lifetime',
+      proBuyTagline: 'One-time purchase · No subscription · 100% private · Restore anytime',
+      proFeatPosterTitle: 'Watermark-Free & White-Label Posters',
+      proFeatPosterSub: 'Remove footer watermark, custom brand text & QR, Aurora & Obsidian skins',
+      proFeatMixerTitle: 'Multi-Track Mixer & Sleep Fade-Out',
+      proFeatMixerSub: 'Blend Rain, Ocean, Fire & Café with a smooth 30s fade-out timer',
+      proFeatSyncTitle: 'End-to-End Encrypted Cloud Sync',
+      proFeatSyncSub: 'Local AES-GCM encryption before upload; passphrase never leaves device',
+      proBuyGlobal: 'Buy Pro (Card / WeChat Pay)',
+      proBuyDomestic: 'Buy Key (WeChat / Alipay)',
+      proCheckoutUnset: 'Configure checkout URLs in web-pwa/license.js (PRO_CONFIG) first.',
+      proPasteBtn: 'Paste',
+      proPastedToast: 'Pasted license key from clipboard',
+      proPasteDenied: 'Clipboard access blocked — please paste manually',
+      proActivateTitle: 'Enter License Key / Restore Purchase',
+      proCodePlaceholder: 'Paste your Dodo license key or DP1.xxx offline token',
+      proErrNotFound: 'License key not found. Please check that the full key was pasted.',
+      proErrLimit: 'Activation limit reached. Deactivate an older device first.',
+      proEmailPlaceholder: 'Purchase email (optional, for cloud lookup)',
+      proActivateBtn: 'Activate / Restore',
+      proActivatedToast: 'DayPulse Pro unlocked!',
+      proDeactivateBtn: 'Deactivate This Device',
+      proDeactivateConfirm: 'Remove Pro license from this device? You can reactivate with your key anytime.',
+      proErrInvalid: 'Invalid license format. Check that the full key was pasted.',
+      proErrSig: 'License signature verification failed.',
+      proErrExpired: 'This license key has expired.',
+      proErrNoKey: 'Public key not configured yet (set publicKeySpki in license.js).',
+      proErrNoCloud: 'Cloud API endpoint not configured (set apiBaseUrl in license.js).',
+      proErrGeneric: 'Activation failed: {code}',
+      mixerToggle: 'Multi-Track Mixer & Sleep Timer',
+      sleepTimer: 'Sleep Fade-Out Timer',
+      sleepOff: 'Off',
+      sleepRemaining: 'Fading in {t}',
+      sleepDone: 'Ambient sound faded out',
+      posterProSection: 'Brand Footer & Watermark',
+      posterHideWatermark: 'Hide promotional footer',
+      posterCustomTitlePh: 'Custom title (e.g. Reading Club)',
+      posterCustomSubPh: 'Subtitle / signature (optional)',
+      posterCustomTagPh: 'Footer tagline (optional)',
+      posterUploadQR: 'Upload Custom QR',
+      posterResetQR: 'Reset Default QR',
+      posterQRReady: 'Custom QR applied',
+      posterQRTooBig: 'Please choose an image under 200KB',
+      styleAurora: 'Aurora',
+      styleObsidian: 'Obsidian',
+      cloudSyncTitle: 'Encrypted Cloud Sync',
+      cloudSyncNotConfigured: 'Cloudflare Worker not configured yet (see cloud-sync/README.md).',
+      cloudPassPh: 'Sync encryption passphrase (6+ chars, never sent)',
+      cloudPushBtn: 'Encrypt & Upload',
+      cloudPullBtn: 'Pull & Merge',
+      cloudPushed: 'Encrypted backup uploaded (v{v})',
+      cloudPulled: 'Decrypted & merged cloud backup',
+      cloudEmpty: 'No backup found in cloud yet',
+      cloudErrPass: 'Passphrase must be 6+ chars (or wrong passphrase)',
+      cloudErrConflict: 'Newer backup on server (v{v}). Pull first.',
+      cloudLastSync: 'Last sync: {t}',
+      cnPayWechat: 'WeChat Pay',
+      cnPayAlipay: 'Alipay',
+      cnPayWaiting: 'Scan with {ch} to pay. Pro unlocks automatically after confirmation…',
+      cnPayOrderNo: 'Order: {no}',
+      cnPaySuccess: 'Payment confirmed! DayPulse Pro unlocked.',
+      cnPayNotReady: 'Official merchant API (apiBaseUrl) not configured yet. Configure Creem/MBD/Afdian links in license.js if needed.',
+      cnPayOpenLink: 'Open Payment Link',
+      termsLink: 'Terms & Refund Policy',
+      pricingLink: 'Pricing & Delivery'
     }
   };
 
@@ -495,9 +637,15 @@
         ambientSound: 'off',
         ambientVolume: 0.55,
         ambientAutoPlay: true,
+        ambientMix: { rain: 0.6, ocean: 0, fire: 0.35, cafe: 0 },
         displayName: '',
         customAppName: '',
-        showDailyQuote: true
+        showDailyQuote: true,
+        posterHideWatermark: false,
+        posterFooterTitle: '',
+        posterFooterSubtitle: '',
+        posterFooterTag: '',
+        posterCustomQR: ''
       },
       habits: [],
       focusSessions: []
@@ -551,6 +699,28 @@
   let deferredInstallPrompt = null;
   let onboardingSelected = new Set(['morning-reading', 'stay-hydrated', 'deep-work']);
   let quoteOffset = 0;
+  let ambientMixerOpen = false;
+  let sleepRemainSec = 0;
+  let customQRCallback = null;
+  let payPollTimer = null;
+
+  function isProActive() {
+    return !!(window.DayPulseLicense && window.DayPulseLicense.isPro());
+  }
+
+  function hasProFeature(feat) {
+    return !!(window.DayPulseLicense && window.DayPulseLicense.hasFeature(feat));
+  }
+
+  function proBadgeHTML(unlocked = false) {
+    return `<span class="pro-badge ${unlocked ? 'unlocked' : ''}">${unlocked ? '✓ PRO' : 'PRO'}</span>`;
+  }
+
+  function formatSleepClock(sec) {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+  }
 
   function effectiveAppName() {
     const custom = (state.settings.customAppName || '').trim();
@@ -1199,7 +1369,11 @@
     haptic(18);
     if (window.DayPulseAmbient && state.settings.ambientAutoPlay && state.settings.ambientSound !== 'off' && timer.mode === 'focus') {
       window.DayPulseAmbient.setVolume(state.settings.ambientVolume);
-      window.DayPulseAmbient.play(state.settings.ambientSound);
+      if (state.settings.ambientSound === 'mix' && hasProFeature('ambient_mixer')) {
+        window.DayPulseAmbient.setMix(state.settings.ambientMix || { rain: 0.6, ocean: 0, fire: 0.35, cafe: 0 });
+      } else if (state.settings.ambientSound !== 'mix') {
+        window.DayPulseAmbient.play(state.settings.ambientSound);
+      }
     }
     clearInterval(timer.intervalId);
     timer.intervalId = setInterval(() => syncTimerFromClock(), 250);
@@ -1390,11 +1564,11 @@
   // =========================================================================
   // Backup Export / Import (100% compatible with iOS DayPulseBackupDTO v1)
   // =========================================================================
-  function exportJSON() {
-    const dto = {
+  function buildBackupDTO() {
+    return {
       schemaVersion: 1,
       exportedAt: new Date().toISOString(),
-      appVersion: '1.2.1-pwa',
+      appVersion: '1.3.0-pwa',
       habits: state.habits.map(h => ({
         id: h.id,
         title: h.title,
@@ -1436,6 +1610,10 @@
         dayKey: s.dayKey
       }))
     };
+  }
+
+  function exportJSON() {
+    const dto = buildBackupDTO();
     downloadBlob(JSON.stringify(dto, null, 2), `DayPulse-Backup-${toDayKey(new Date())}.json`, 'application/json');
     state.lastExport = Date.now();
     if (saveState()) showToast(t('backupExported'));
@@ -1480,89 +1658,95 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
+  function applyBackupDTO(dto) {
+    if (!dto || !Array.isArray(dto.habits)) throw new Error('Invalid');
+    if (dto.focusSessions != null && !Array.isArray(dto.focusSessions)) throw new Error('Invalid sessions');
+    const next = { ...state, habits: [...state.habits], focusSessions: [...state.focusSessions] };
+    const habitIndex = new Map(next.habits.map((h, i) => [h.id, i]));
+    const existingSessionIds = new Set(next.focusSessions.map(s => s.id));
+    let hCount = 0, sCount = 0, logCount = 0;
+
+    for (const item of dto.habits) {
+      if (typeof item.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(item.id) ||
+          typeof item.title !== 'string' || (item.colorHex && !/^#?[a-fA-F0-9]{6}$/.test(item.colorHex)) ||
+          (item.logs != null && (!Array.isArray(item.logs) || item.logs.some(l =>
+            !l || !Number.isFinite(l.value) || typeof l.dayKey !== 'string'))) ||
+          (item.scheduledWeekdays != null && !Array.isArray(item.scheduledWeekdays))) throw new Error('Invalid habit');
+      if (habitIndex.has(item.id)) {
+        const index = habitIndex.get(item.id);
+        const current = next.habits[index];
+        const days = new Set(current.logs.map(log => log.dayKey));
+        const missing = [];
+        for (const log of item.logs || []) {
+          if (days.has(log.dayKey)) continue;
+          days.add(log.dayKey);
+          missing.push(log);
+        }
+        logCount += missing.length;
+        next.habits[index] = { ...current, logs: [...current.logs, ...missing] };
+        continue;
+      }
+      habitIndex.set(item.id, next.habits.length);
+      const mappedIcon = ICONS[item.iconName] ? item.iconName : mapSFSymbolToIcon(item.iconName);
+      next.habits.push({
+        id: item.id || uuid(),
+        title: item.title || 'Habit',
+        notes: item.notes || '',
+        iconName: mappedIcon,
+        colorHex: item.colorHex || '#FF6B4A',
+        timeOfDay: item.timeOfDayRaw || item.timeOfDay || 'anytime',
+        goalType: item.goalTypeRaw || item.goalType || 'checkOff',
+        targetValue: item.targetValue || 1,
+        unitLabel: item.unitLabel || '',
+        scheduleType: item.scheduleTypeRaw || item.scheduleType || 'daily',
+        scheduledWeekdays: item.scheduledWeekdays || [1,2,3,4,5,6,7],
+        weeklyTargetDays: item.weeklyTargetDays || 5,
+        sortOrder: item.sortOrder ?? next.habits.length,
+        isArchived: !!item.isArchived,
+        createdAt: item.createdAt || new Date().toISOString(),
+        logs: Array.isArray(item.logs) ? item.logs : []
+      });
+      hCount++;
+    }
+
+    for (const s of (dto.focusSessions || [])) {
+      if (existingSessionIds.has(s.id)) continue;
+      if (typeof s.id !== 'string' || typeof s.startedAt !== 'string' || !Number.isFinite(Date.parse(s.startedAt)) ||
+          !Number.isFinite(s.actualSeconds)) throw new Error('Invalid session');
+      existingSessionIds.add(s.id);
+      next.focusSessions.push({
+        id: s.id || uuid(),
+        startedAt: s.startedAt,
+        endedAt: s.endedAt,
+        plannedMinutes: s.plannedMinutes || 25,
+        actualSeconds: s.actualSeconds || 0,
+        mode: s.modeRaw || s.mode || 'focus',
+        completed: s.completed !== false,
+        linkedHabitID: s.linkedHabitID || null,
+        linkedHabitTitle: s.linkedHabitTitle || null,
+        note: s.note || '',
+        dayKey: s.dayKey || toDayKey(new Date(s.startedAt || Date.now()))
+      });
+      sCount++;
+    }
+
+    next.focusSessions.sort((a,b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
+    next.hasCompletedOnboarding = true;
+    const original = state;
+    state = next;
+    if (!saveState()) { state = original; return null; }
+    return { hCount, sCount, logCount };
+  }
+
   function handleJSONImport(file) {
     const reader = new FileReader();
     reader.onload = () => {
       try {
         const dto = JSON.parse(String(reader.result));
-        if (!dto || !Array.isArray(dto.habits)) throw new Error('Invalid');
-        if (dto.focusSessions != null && !Array.isArray(dto.focusSessions)) throw new Error('Invalid sessions');
-        const next = { ...state, habits: [...state.habits], focusSessions: [...state.focusSessions] };
-        const habitIndex = new Map(next.habits.map((h, i) => [h.id, i]));
-        const existingSessionIds = new Set(next.focusSessions.map(s => s.id));
-        let hCount = 0, sCount = 0, logCount = 0;
-
-        for (const item of dto.habits) {
-          if (typeof item.id !== 'string' || !/^[a-zA-Z0-9_-]+$/.test(item.id) ||
-              typeof item.title !== 'string' || (item.colorHex && !/^#?[a-fA-F0-9]{6}$/.test(item.colorHex)) ||
-              (item.logs != null && (!Array.isArray(item.logs) || item.logs.some(l =>
-                !l || !Number.isFinite(l.value) || typeof l.dayKey !== 'string'))) ||
-              (item.scheduledWeekdays != null && !Array.isArray(item.scheduledWeekdays))) throw new Error('Invalid habit');
-          if (habitIndex.has(item.id)) {
-            const index = habitIndex.get(item.id);
-            const current = next.habits[index];
-            const days = new Set(current.logs.map(log => log.dayKey));
-            const missing = [];
-            for (const log of item.logs || []) {
-              if (days.has(log.dayKey)) continue;
-              days.add(log.dayKey);
-              missing.push(log);
-            }
-            logCount += missing.length;
-            next.habits[index] = { ...current, logs: [...current.logs, ...missing] };
-            continue;
-          }
-          habitIndex.set(item.id, next.habits.length);
-          const mappedIcon = ICONS[item.iconName] ? item.iconName : mapSFSymbolToIcon(item.iconName);
-          next.habits.push({
-            id: item.id || uuid(),
-            title: item.title || 'Habit',
-            notes: item.notes || '',
-            iconName: mappedIcon,
-            colorHex: item.colorHex || '#FF6B4A',
-            timeOfDay: item.timeOfDayRaw || item.timeOfDay || 'anytime',
-            goalType: item.goalTypeRaw || item.goalType || 'checkOff',
-            targetValue: item.targetValue || 1,
-            unitLabel: item.unitLabel || '',
-            scheduleType: item.scheduleTypeRaw || item.scheduleType || 'daily',
-            scheduledWeekdays: item.scheduledWeekdays || [1,2,3,4,5,6,7],
-            weeklyTargetDays: item.weeklyTargetDays || 5,
-            sortOrder: item.sortOrder ?? next.habits.length,
-            isArchived: !!item.isArchived,
-            createdAt: item.createdAt || new Date().toISOString(),
-            logs: Array.isArray(item.logs) ? item.logs : []
-          });
-          hCount++;
-        }
-
-        for (const s of (dto.focusSessions || [])) {
-          if (existingSessionIds.has(s.id)) continue;
-          if (typeof s.id !== 'string' || typeof s.startedAt !== 'string' || !Number.isFinite(Date.parse(s.startedAt)) ||
-              !Number.isFinite(s.actualSeconds)) throw new Error('Invalid session');
-          existingSessionIds.add(s.id);
-          next.focusSessions.push({
-            id: s.id || uuid(),
-            startedAt: s.startedAt,
-            endedAt: s.endedAt,
-            plannedMinutes: s.plannedMinutes || 25,
-            actualSeconds: s.actualSeconds || 0,
-            mode: s.modeRaw || s.mode || 'focus',
-            completed: s.completed !== false,
-            linkedHabitID: s.linkedHabitID || null,
-            linkedHabitTitle: s.linkedHabitTitle || null,
-            note: s.note || '',
-            dayKey: s.dayKey || toDayKey(new Date(s.startedAt || Date.now()))
-          });
-          sCount++;
-        }
-
-        next.focusSessions.sort((a,b) => (b.startedAt || '').localeCompare(a.startedAt || ''));
-        next.hasCompletedOnboarding = true;
-        const original = state;
-        state = next;
-        if (!saveState()) { state = original; return; }
-        showToast(t('backupImported', { h: hCount, s: sCount }) +
-          (logCount ? (currentLang() === 'zh' ? '，补回 ' + logCount + ' 条打卡' : ', restored ' + logCount + ' check-ins') : ''));
+        const res = applyBackupDTO(dto);
+        if (!res) return;
+        showToast(t('backupImported', { h: res.hCount, s: res.sCount }) +
+          (res.logCount ? (currentLang() === 'zh' ? '，补回 ' + res.logCount + ' 条打卡' : ', restored ' + res.logCount + ' check-ins') : ''));
         render();
       } catch {
         showToast(t('invalidBackup'));
@@ -2167,6 +2351,50 @@
             <span class="tabular" style="width:36px;text-align:right;font-weight:600;">${Math.round(state.settings.ambientVolume * 100)}%</span>
           </div>
         ` : ''}
+        <button class="setting-row-btn" id="btn-toggle-mixer" style="margin-top:8px;padding:10px 4px 2px;border-top:1px solid var(--divider);">
+          <span class="setting-left" style="font-size:13px;font-weight:700;">
+            <span style="width:15px;height:15px;color:#F59E0B;">${ICONS.sliders}</span>
+            <span>${esc(t('mixerToggle'))}</span>
+            ${proBadgeHTML(hasProFeature('ambient_mixer'))}
+          </span>
+          <span style="width:16px;height:16px;color:var(--subtle);transform:rotate(${ambientMixerOpen ? '90deg' : '0deg'});transition:transform 0.2s;">${ICONS.chevronRight}</span>
+        </button>
+        ${ambientMixerOpen && hasProFeature('ambient_mixer') ? (() => {
+          const mix = state.settings.ambientMix || { rain: 0.6, ocean: 0, fire: 0.35, cafe: 0 };
+          const items = [
+            { id: 'rain', label: t('ambientRain'), icon: ICONS.rain },
+            { id: 'ocean', label: t('ambientOcean'), icon: ICONS.waves },
+            { id: 'fire', label: t('ambientFire'), icon: ICONS.flame },
+            { id: 'cafe', label: t('ambientCafe'), icon: ICONS.coffee }
+          ];
+          return `
+            <div class="mixer-panel">
+              ${items.map(it => {
+                const v = Math.max(0, Math.min(1, Number(mix[it.id] || 0)));
+                return `
+                  <div class="mixer-row">
+                    <span class="mixer-row-label">${it.icon}<span>${esc(it.label)}</span></span>
+                    <input type="range" class="volume-slider" data-mix-track="${it.id}" min="0" max="1" step="0.05" value="${v}" />
+                    <span class="tabular" data-mix-pct="${it.id}" style="width:36px;text-align:right;font-weight:600;">${Math.round(v * 100)}%</span>
+                  </div>
+                `;
+              }).join('')}
+              <div style="margin-top:4px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--muted);">
+                  <span>${esc(t('sleepTimer'))}</span>
+                  <span id="sleep-remain-label" class="tabular" style="color:var(--accent);font-weight:700;">${sleepRemainSec > 0 ? esc(t('sleepRemaining', { t: formatSleepClock(sleepRemainSec) })) : ''}</span>
+                </div>
+                <div class="sleep-pills">
+                  ${[0, 15, 30, 60, 90].map(m => `
+                    <button class="filter-chip ${m === 0 && sleepRemainSec === 0 ? 'active' : ''}" style="padding:5px 10px;font-size:12px;" data-sleep-min="${m}">
+                      ${m === 0 ? esc(t('sleepOff')) : `${m} ${esc(t('minUnit'))}`}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          `;
+        })() : ''}
       </div>
 
       <div class="section-header" style="margin-top:6px;">
@@ -2255,6 +2483,67 @@
       };
       volSlider.onchange = () => saveState();
     }
+    const mixerToggle = document.getElementById('btn-toggle-mixer');
+    if (mixerToggle) {
+      mixerToggle.onclick = () => {
+        if (!hasProFeature('ambient_mixer')) {
+          openProSheet('ambient_mixer');
+          return;
+        }
+        ambientMixerOpen = !ambientMixerOpen;
+        haptic(6);
+        render();
+      };
+    }
+    container.querySelectorAll('[data-mix-track]').forEach(slider => {
+      slider.oninput = () => {
+        const track = slider.dataset.mixTrack;
+        if (!state.settings.ambientMix) state.settings.ambientMix = { rain: 0, ocean: 0, fire: 0, cafe: 0 };
+        state.settings.ambientMix[track] = Number(slider.value);
+        const pct = container.querySelector(`[data-mix-pct="${track}"]`);
+        if (pct) pct.textContent = `${Math.round(Number(slider.value) * 100)}%`;
+        const hasAny = Object.values(state.settings.ambientMix).some(v => Number(v) > 0.01);
+        state.settings.ambientSound = hasAny ? 'mix' : 'off';
+        if (window.DayPulseAmbient) {
+          window.DayPulseAmbient.setVolume(state.settings.ambientVolume);
+          window.DayPulseAmbient.setMix(state.settings.ambientMix);
+        }
+      };
+      slider.onchange = () => saveState();
+    });
+    container.querySelectorAll('[data-sleep-min]').forEach(btn => {
+      btn.onclick = () => {
+        const mins = Number(btn.dataset.sleepMin);
+        if (!window.DayPulseAmbient) return;
+        if (mins === 0) {
+          window.DayPulseAmbient.cancelSleepTimer();
+          sleepRemainSec = 0;
+          render();
+          return;
+        }
+        if (!window.DayPulseAmbient.isActive()) {
+          const mix = state.settings.ambientMix || { rain: 0.6, ocean: 0, fire: 0.35, cafe: 0 };
+          state.settings.ambientSound = 'mix';
+          window.DayPulseAmbient.setVolume(state.settings.ambientVolume);
+          window.DayPulseAmbient.setMix(mix);
+          saveState();
+        }
+        sleepRemainSec = mins * 60;
+        window.DayPulseAmbient.setSleepTimer(mins, (rem, done) => {
+          sleepRemainSec = rem;
+          const lbl = document.getElementById('sleep-remain-label');
+          if (lbl) lbl.textContent = done ? '' : t('sleepRemaining', { t: formatSleepClock(rem) });
+          if (done) {
+            state.settings.ambientSound = 'off';
+            saveState();
+            showToast(t('sleepDone'));
+            render();
+          }
+        });
+        haptic(8);
+        render();
+      };
+    });
   }
 
   // -------------------------------------------------------------------------
@@ -2490,7 +2779,22 @@
 
   function renderSettingsTab(container) {
     const s = state.settings;
+    const proUnlocked = isProActive();
     container.innerHTML = `
+      <button class="pro-hero-card" id="btn-open-pro">
+        <div class="habit-icon" style="background:linear-gradient(135deg,#F59E0B,var(--accent));color:#fff;width:48px;height:48px;">
+          ${proUnlocked ? ICONS.checkCircle : ICONS.crown}
+        </div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:16px;font-weight:800;margin-bottom:3px;display:flex;align-items:center;gap:6px;">
+            <span>${esc(proUnlocked ? t('proActiveTitle') : t('proHeroTitle'))}</span>
+            ${proBadgeHTML(proUnlocked)}
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);line-height:1.4;">${esc(proUnlocked ? t('proActiveSub') : t('proHeroSub'))}</div>
+        </div>
+        <span style="width:18px;height:18px;color:#F59E0B;flex-shrink:0;">${ICONS.chevronRight}</span>
+      </button>
+
       <button class="support-hero-card" id="btn-support-author">
         <div class="habit-icon" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));color:#fff;width:48px;height:48px;">
           ${ICONS.coffee}
@@ -2612,6 +2916,14 @@
       <div class="settings-group">
         <div class="settings-label">${esc(t('about'))}</div>
         <div class="card settings-card">
+          <a class="setting-row-btn" href="pricing.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+            <span class="setting-left"><span style="width:18px;height:18px;color:#F59E0B;">${ICONS.crown}</span>${esc(t('pricingLink'))}</span>
+            <span style="width:16px;height:16px;color:var(--subtle);">${ICONS.chevronRight}</span>
+          </a>
+          <a class="setting-row-btn" href="terms.html" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+            <span class="setting-left"><span style="width:18px;height:18px;color:var(--muted);">${ICONS.book}</span>${esc(t('termsLink'))}</span>
+            <span style="width:16px;height:16px;color:var(--subtle);">${ICONS.chevronRight}</span>
+          </a>
           <button class="setting-row-btn" id="btn-privacy-sheet">
             <span class="setting-left"><span style="width:18px;height:18px;color:#10B981;">${ICONS.shield}</span>${esc(t('privacyPolicy'))}</span>
             <span style="width:16px;height:16px;color:var(--subtle);">${ICONS.chevronRight}</span>
@@ -2622,12 +2934,13 @@
           </a>
           <div class="setting-row">
             <span>DayPulse PWA</span>
-            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.2.1 (Free)</span>
+            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.3.4 (${proUnlocked ? 'Pro' : 'Free'})</span>
           </div>
         </div>
       </div>
     `;
 
+    document.getElementById('btn-open-pro').onclick = () => openProSheet();
     document.getElementById('btn-support-author').onclick = () => openSupportAuthorSheet();
     document.getElementById('btn-settings-poster').onclick = () => openSharePosterSheet('today');
     const appNameInput = document.getElementById('set-app-name');
@@ -2736,6 +3049,10 @@
   }
 
   function closeSheet() {
+    if (payPollTimer) {
+      clearInterval(payPollTimer);
+      payPollTimer = null;
+    }
     document.getElementById('modal-backdrop').classList.add('hidden');
     document.getElementById('modal-sheet').classList.add('hidden');
   }
@@ -3173,25 +3490,64 @@
         weeklyFocusFormatted: formatDuration(weeklyFocus),
         totalCheckins: activeHabits.reduce((s, h) => s + completedDaySet(h).size, 0),
         heatmapCells: buildHeatmap(15),
-        quote: getDailyQuote()
+        quote: getDailyQuote(),
+        hideWatermark: hasProFeature('poster_custom') && !!state.settings.posterHideWatermark,
+        customFooterTitle: hasProFeature('poster_custom') ? (state.settings.posterFooterTitle || '') : '',
+        customFooterSubtitle: hasProFeature('poster_custom') ? (state.settings.posterFooterSubtitle || '') : '',
+        customFooterTag: hasProFeature('poster_custom') ? (state.settings.posterFooterTag || '') : '',
+        customQRDataUrl: hasProFeature('poster_custom') ? (state.settings.posterCustomQR || '') : ''
       };
     };
 
+    const canPosterPro = () => hasProFeature('poster_custom');
+
     const renderModal = () => {
+      const posterPro = canPosterPro();
       const body = `
         <div class="segmented-3" style="grid-template-columns:repeat(2,1fr);">
           <button class="seg-btn ${tpl === 'today' ? 'active' : ''}" data-ptpl="today" style="${tpl === 'today' ? 'background:var(--accent);' : ''}">${esc(t('posterToday'))}</button>
           <button class="seg-btn ${tpl === 'heatmap' ? 'active' : ''}" data-ptpl="heatmap" style="${tpl === 'heatmap' ? 'background:var(--accent);' : ''}">${esc(t('posterHeatmap'))}</button>
         </div>
 
-        <div class="segmented-3">
+        <div class="poster-style-grid">
           ${[
-            ['midnight', t('styleMidnight')],
-            ['coral', t('styleCoral')],
-            ['pure', t('stylePure')]
-          ].map(([id, lbl]) => `
-            <button class="seg-btn ${style === id ? 'active' : ''}" data-pstyle="${id}" style="${style === id ? 'background:var(--accent);' : ''}">${esc(lbl)}</button>
+            ['midnight', t('styleMidnight'), false],
+            ['coral', t('styleCoral'), false],
+            ['pure', t('stylePure'), false],
+            ['aurora', t('styleAurora'), true],
+            ['obsidian', t('styleObsidian'), true]
+          ].map(([id, lbl, isProStyle]) => `
+            <button class="seg-btn ${style === id ? 'active' : ''}" data-pstyle="${id}" data-pro-style="${isProStyle ? '1' : '0'}" style="${style === id ? 'background:var(--accent);' : ''}">
+              <span>${esc(lbl)}</span>
+              ${isProStyle && !posterPro ? '<span class="pro-badge" style="font-size:8px;padding:1px 4px;">PRO</span>' : ''}
+            </button>
           `).join('')}
+        </div>
+
+        <div class="poster-pro-drawer">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px;">
+              <span>${esc(t('posterProSection'))}</span>
+              ${proBadgeHTML(posterPro)}
+            </span>
+            ${posterPro ? `
+              <button class="switch ${state.settings.posterHideWatermark ? 'on' : ''}" id="poster-hide-wm-toggle" aria-label="Hide Watermark"></button>
+            ` : `
+              <button class="filter-chip active" style="padding:4px 10px;font-size:11.5px;" id="poster-unlock-pro-btn">${esc(currentLang() === 'zh' ? '解锁' : 'Unlock')}</button>
+            `}
+          </div>
+          ${posterPro ? `
+            <div style="font-size:12px;color:var(--muted);">${esc(t('posterHideWatermark'))}</div>
+            <input id="poster-ft-title" class="field-input" style="padding:8px 10px;font-size:13px;" placeholder="${esc(t('posterCustomTitlePh'))}" value="${esc(state.settings.posterFooterTitle || '')}" />
+            <input id="poster-ft-sub" class="field-input" style="padding:8px 10px;font-size:13px;" placeholder="${esc(t('posterCustomSubPh'))}" value="${esc(state.settings.posterFooterSubtitle || '')}" />
+            ${!state.settings.posterHideWatermark ? `
+              <input id="poster-ft-tag" class="field-input" style="padding:8px 10px;font-size:13px;" placeholder="${esc(t('posterCustomTagPh'))}" value="${esc(state.settings.posterFooterTag || '')}" />
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="filter-chip" id="btn-upload-poster-qr" style="font-size:12px;">${esc(t('posterUploadQR'))}</button>
+                ${state.settings.posterCustomQR ? `<button class="filter-chip" id="btn-reset-poster-qr" style="font-size:12px;">${esc(t('posterResetQR'))}</button>` : ''}
+              </div>
+            ` : ''}
+          ` : ''}
         </div>
 
         <div class="poster-preview-wrap">
@@ -3208,7 +3564,66 @@
 
       openSheet(t('sharePoster'), '', body, async (sheet) => {
         sheet.querySelectorAll('[data-ptpl]').forEach(b => b.onclick = () => { tpl = b.dataset.ptpl; haptic(6); renderModal(); });
-        sheet.querySelectorAll('[data-pstyle]').forEach(b => b.onclick = () => { style = b.dataset.pstyle; haptic(6); renderModal(); });
+        sheet.querySelectorAll('[data-pstyle]').forEach(b => b.onclick = () => {
+          if (b.dataset.proStyle === '1' && !canPosterPro()) {
+            openProSheet('poster_custom');
+            return;
+          }
+          style = b.dataset.pstyle;
+          haptic(6);
+          renderModal();
+        });
+
+        const unlockBtn = sheet.querySelector('#poster-unlock-pro-btn');
+        if (unlockBtn) unlockBtn.onclick = () => openProSheet('poster_custom');
+
+        const wmSwitch = sheet.querySelector('#poster-hide-wm-toggle');
+        if (wmSwitch) {
+          wmSwitch.onclick = () => {
+            state.settings.posterHideWatermark = !state.settings.posterHideWatermark;
+            saveState();
+            haptic(6);
+            renderModal();
+          };
+        }
+        const bindPosterInput = (sel, key) => {
+          const el = sheet.querySelector(sel);
+          if (!el) return;
+          el.onchange = async () => {
+            state.settings[key] = el.value.trim();
+            saveState();
+            if (window.DayPulsePoster) {
+              await window.DayPulsePoster.render(offCanvas, buildPayload());
+              lastDataUrl = offCanvas.toDataURL('image/png');
+              const img = sheet.querySelector('#poster-preview-img');
+              if (img) img.src = lastDataUrl;
+            }
+          };
+        };
+        bindPosterInput('#poster-ft-title', 'posterFooterTitle');
+        bindPosterInput('#poster-ft-sub', 'posterFooterSubtitle');
+        bindPosterInput('#poster-ft-tag', 'posterFooterTag');
+
+        const upQrBtn = sheet.querySelector('#btn-upload-poster-qr');
+        if (upQrBtn) {
+          upQrBtn.onclick = () => {
+            customQRCallback = (dataUrl) => {
+              state.settings.posterCustomQR = dataUrl;
+              saveState();
+              showToast(t('posterQRReady'));
+              renderModal();
+            };
+            document.getElementById('custom-qr-input').click();
+          };
+        }
+        const resetQrBtn = sheet.querySelector('#btn-reset-poster-qr');
+        if (resetQrBtn) {
+          resetQrBtn.onclick = () => {
+            state.settings.posterCustomQR = '';
+            saveState();
+            renderModal();
+          };
+        }
 
         if (window.DayPulsePoster) {
           await window.DayPulsePoster.render(offCanvas, buildPayload());
@@ -3244,6 +3659,343 @@
     };
 
     renderModal();
+  }
+
+  function mapLicenseError(code) {
+    switch (code) {
+      case 'INVALID_FORMAT': return t('proErrInvalid');
+      case 'INVALID_SIGNATURE': return t('proErrSig');
+      case 'EXPIRED': return t('proErrExpired');
+      case 'LICENSE_NOT_FOUND': return t('proErrNotFound');
+      case 'ACTIVATION_LIMIT_REACHED': return t('proErrLimit');
+      case 'PUBLIC_KEY_NOT_CONFIGURED': return t('proErrNoKey');
+      case 'CLOUD_NOT_CONFIGURED': return t('proErrNoCloud');
+      default: return t('proErrGeneric', { code: code || 'UNKNOWN' });
+    }
+  }
+
+  function openProSheet(highlightFeat = '') {
+    const lic = window.DayPulseLicense;
+    const sync = window.DayPulseSync;
+    const cfg = lic ? lic.getConfig() : {};
+    const info = lic ? lic.getInfo() : { active: false };
+    const price = currentLang() === 'zh' ? (cfg.priceLabelZh || '¥28') : (cfg.priceLabelEn || '$6.99');
+    const syncStatus = sync ? sync.getStatus() : { configured: false, enabled: false, lastSyncAt: 0 };
+
+    const featRow = (key, icon, color, bg, title, sub) => `
+      <div class="pro-feature-row" style="${highlightFeat === key ? 'padding:8px;margin:-8px;border-radius:12px;background:var(--accent-soft);' : ''}">
+        <div class="pro-feature-icon" style="background:${bg};color:${color};">${icon}</div>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:14px;font-weight:700;">${esc(title)}</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.4;margin-top:2px;">${esc(sub)}</div>
+        </div>
+      </div>
+    `;
+
+    const body = `
+      <div class="card" style="display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="habit-icon" style="background:linear-gradient(135deg,#F59E0B,var(--accent));color:#fff;width:42px;height:42px;">
+              ${info.active ? ICONS.checkCircle : ICONS.crown}
+            </div>
+            <div>
+              <div style="font-size:17px;font-weight:800;">${esc(info.active ? t('proActiveTitle') : t('proSheetTitle'))}</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(t('proBuyTagline'))}</div>
+            </div>
+          </div>
+          ${!info.active ? `<span class="tabular" style="font-size:20px;font-weight:900;color:var(--accent);">${esc(price)}</span>` : proBadgeHTML(true)}
+        </div>
+
+        <div class="pro-feature-list">
+          ${featRow('poster_custom', ICONS.share, '#FF6B4A', 'rgba(255,107,74,0.14)', t('proFeatPosterTitle'), t('proFeatPosterSub'))}
+          ${featRow('ambient_mixer', ICONS.sliders, '#F59E0B', 'rgba(245,158,11,0.14)', t('proFeatMixerTitle'), t('proFeatMixerSub'))}
+          ${featRow('cloud_sync', ICONS.cloud, '#0EA5E9', 'rgba(14,165,233,0.14)', t('proFeatSyncTitle'), t('proFeatSyncSub'))}
+        </div>
+      </div>
+
+      ${info.active ? `
+        <div class="card" style="display:flex;flex-direction:column;gap:8px;font-size:13px;">
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Mode</span><strong>${esc(info.mode === 'dodo' ? 'Dodo License Key' : info.mode === 'cloud' ? 'Cloud Verified' : 'Offline Ed25519')}</strong></div>
+          ${info.orderId ? `<div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Order</span><strong class="tabular">${esc(info.orderId)}</strong></div>` : ''}
+          ${info.email ? `<div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Email</span><strong>${esc(info.email)}</strong></div>` : ''}
+          <div style="display:flex;justify-content:space-between;"><span style="color:var(--muted);">Key</span><span class="tabular" style="font-family:ui-monospace,monospace;">${esc(info.maskedKey)}</span></div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="font-size:14px;font-weight:800;display:flex;align-items:center;gap:6px;">
+            <span style="width:16px;height:16px;color:#0EA5E9;display:inline-flex;">${ICONS.cloud}</span>
+            <span>${esc(t('cloudSyncTitle'))}</span>
+          </div>
+          ${syncStatus.configured ? `
+            <input type="password" id="cloud-pass-input" class="field-input" style="font-size:13.5px;" placeholder="${esc(t('cloudPassPh'))}" />
+            <div class="checkout-row">
+              <button class="checkout-btn primary" id="btn-cloud-push">${esc(t('cloudPushBtn'))}</button>
+              <button class="checkout-btn" id="btn-cloud-pull">${esc(t('cloudPullBtn'))}</button>
+            </div>
+            <div id="cloud-sync-msg" style="font-size:12px;color:var(--muted);">
+              ${syncStatus.lastSyncAt ? esc(t('cloudLastSync', { t: new Date(syncStatus.lastSyncAt).toLocaleString() })) : ''}
+            </div>
+          ` : `
+            <div style="font-size:12.5px;color:var(--muted);line-height:1.5;">${esc(t('cloudSyncNotConfigured'))}</div>
+          `}
+        </div>
+
+        <button class="card setting-row-btn danger" id="btn-pro-deactivate" style="justify-content:center;font-weight:700;">
+          ${esc(t('proDeactivateBtn'))}
+        </button>
+      ` : `
+        ${cfg.apiBaseUrl ? `
+          <div class="checkout-row">
+            <button class="checkout-btn" id="btn-pay-wechat" style="background:#07C160;color:#fff;border:none;">${esc(t('cnPayWechat'))}</button>
+            <button class="checkout-btn" id="btn-pay-alipay" style="background:#1677FF;color:#fff;border:none;">${esc(t('cnPayAlipay'))}</button>
+          </div>
+        ` : cfg.globalCheckoutUrl && !cfg.domesticCheckoutUrl ? `
+          <button class="checkout-btn primary" id="btn-buy-global" style="width:100%;">${esc(t('proBuyGlobal'))}</button>
+        ` : `
+          <button class="checkout-btn primary" id="btn-buy-domestic" style="width:100%;">${esc(t('proBuyDomestic'))}</button>
+        `}
+
+        ${cfg.apiBaseUrl || (cfg.globalCheckoutUrl && cfg.domesticCheckoutUrl) ? `
+          <div class="checkout-row">
+            <button class="checkout-btn ${cfg.apiBaseUrl ? 'primary' : ''}" id="btn-buy-global">${esc(t('proBuyGlobal'))}</button>
+            <button class="checkout-btn" id="btn-buy-domestic">${esc(t('proBuyDomestic'))}</button>
+          </div>
+        ` : ''}
+
+        <div style="display:flex;justify-content:center;gap:18px;font-size:12px;">
+          <a href="pricing.html" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;">${esc(t('pricingLink'))}</a>
+          <a href="terms.html" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;">${esc(t('termsLink'))}</a>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <span style="font-size:13.5px;font-weight:800;">${esc(t('proActivateTitle'))}</span>
+            <button type="button" class="filter-chip" id="btn-pro-paste" style="padding:4px 10px;font-size:12px;">${esc(t('proPasteBtn'))}</button>
+          </div>
+          <textarea id="pro-code-input" class="pro-textarea" placeholder="${esc(t('proCodePlaceholder'))}"></textarea>
+          ${cfg.apiBaseUrl ? `<input id="pro-email-input" class="field-input" type="email" style="font-size:13.5px;padding:9px 12px;" placeholder="${esc(t('proEmailPlaceholder'))}" />` : ''}
+          <div id="pro-error-msg" style="font-size:12.5px;color:#EF4444;display:none;"></div>
+          <button class="primary-cta" id="btn-pro-activate" style="background:linear-gradient(135deg,#F59E0B,var(--accent));">
+            ${esc(t('proActivateBtn'))}
+          </button>
+        </div>
+      `}
+    `;
+
+    openSheet(t('proSheetTitle'), '', body, (sheet) => {
+      const openCheckout = (url) => {
+        if (!url) {
+          showToast(t('proCheckoutUnset'));
+          return;
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+      };
+      const buyGlobal = sheet.querySelector('#btn-buy-global');
+      if (buyGlobal) buyGlobal.onclick = () => openCheckout(cfg.globalCheckoutUrl);
+      const buyDomestic = sheet.querySelector('#btn-buy-domestic');
+      if (buyDomestic) buyDomestic.onclick = () => openCheckout(cfg.domesticCheckoutUrl);
+      const payWechat = sheet.querySelector('#btn-pay-wechat');
+      if (payWechat) payWechat.onclick = () => openCNPayCheckoutSheet('wechat');
+      const payAlipay = sheet.querySelector('#btn-pay-alipay');
+      if (payAlipay) payAlipay.onclick = () => openCNPayCheckoutSheet('alipay');
+
+      const pasteBtn = sheet.querySelector('#btn-pro-paste');
+      if (pasteBtn) {
+        pasteBtn.onclick = async () => {
+          const codeInput = sheet.querySelector('#pro-code-input');
+          try {
+            const text = await navigator.clipboard.readText();
+            if (text && text.trim()) {
+              codeInput.value = text.trim();
+              showToast(t('proPastedToast'));
+            } else {
+              codeInput.focus();
+            }
+          } catch {
+            codeInput.focus();
+            showToast(t('proPasteDenied'));
+          }
+        };
+      }
+
+      const actBtn = sheet.querySelector('#btn-pro-activate');
+      if (actBtn) {
+        actBtn.onclick = async () => {
+          const code = (sheet.querySelector('#pro-code-input').value || '').trim();
+          const emailEl = sheet.querySelector('#pro-email-input');
+          const email = emailEl ? (emailEl.value || '').trim() : '';
+          const errEl = sheet.querySelector('#pro-error-msg');
+          errEl.style.display = 'none';
+          actBtn.disabled = true;
+          const res = await window.DayPulseLicense.activateOnline(code, email);
+          actBtn.disabled = false;
+          if (!res.ok) {
+            errEl.textContent = mapLicenseError(res.error);
+            errEl.style.display = 'block';
+            return;
+          }
+          haptic(18);
+          showToast(t('proActivatedToast'));
+          closeSheet();
+          render();
+        };
+      }
+
+      const deactBtn = sheet.querySelector('#btn-pro-deactivate');
+      if (deactBtn) {
+        deactBtn.onclick = () => {
+          if (!confirm(t('proDeactivateConfirm'))) return;
+          window.DayPulseLicense.deactivate();
+          ambientMixerOpen = false;
+          closeSheet();
+          render();
+        };
+      }
+
+      const pushBtn = sheet.querySelector('#btn-cloud-push');
+      const pullBtn = sheet.querySelector('#btn-cloud-pull');
+      const msgEl = sheet.querySelector('#cloud-sync-msg');
+      if (pushBtn && sync) {
+        pushBtn.onclick = async () => {
+          const pass = sheet.querySelector('#cloud-pass-input').value;
+          if (!pass || pass.length < 6) {
+            msgEl.textContent = t('cloudErrPass');
+            return;
+          }
+          pushBtn.disabled = true;
+          const res = await sync.pushBackup(buildBackupDTO(), pass);
+          pushBtn.disabled = false;
+          if (!res.ok) {
+            msgEl.textContent = res.error === 'VERSION_CONFLICT'
+              ? t('cloudErrConflict', { v: res.remoteVersion || '?' })
+              : mapLicenseError(res.error);
+            return;
+          }
+          msgEl.textContent = t('cloudPushed', { v: res.version || 1 });
+          showToast(msgEl.textContent);
+        };
+      }
+      if (pullBtn && sync) {
+        pullBtn.onclick = async () => {
+          const pass = sheet.querySelector('#cloud-pass-input').value;
+          if (!pass || pass.length < 6) {
+            msgEl.textContent = t('cloudErrPass');
+            return;
+          }
+          pullBtn.disabled = true;
+          const res = await sync.pullBackup(pass);
+          pullBtn.disabled = false;
+          if (!res.ok) {
+            msgEl.textContent = res.error === 'WRONG_PASSPHRASE' ? t('cloudErrPass') : mapLicenseError(res.error);
+            return;
+          }
+          if (!res.exists) {
+            msgEl.textContent = t('cloudEmpty');
+            return;
+          }
+          const merged = applyBackupDTO(res.dto);
+          if (merged) {
+            msgEl.textContent = t('cloudPulled');
+            showToast(t('cloudPulled'));
+            render();
+          }
+        };
+      }
+    });
+  }
+
+  function openCNPayCheckoutSheet(channel) {
+    const lic = window.DayPulseLicense;
+    const cfg = lic ? lic.getConfig() : {};
+    const apiBase = (cfg.apiBaseUrl || '').replace(/\/+$/, '');
+    const chLabel = channel === 'wechat' ? t('cnPayWechat') : t('cnPayAlipay');
+    const brandColor = channel === 'wechat' ? '#07C160' : '#1677FF';
+
+    if (!apiBase) {
+      if (cfg.domesticCheckoutUrl) {
+        window.open(cfg.domesticCheckoutUrl, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast(t('cnPayNotReady'));
+      }
+      return;
+    }
+
+    const body = `
+      <div class="card qr-frame-box">
+        <div style="font-size:15px;font-weight:800;color:${brandColor};">${esc(chLabel)}</div>
+        <div id="cnpay-qr-box" class="qr-slot" style="width:236px;height:236px;border-color:${hexAlpha(brandColor, 0.35)};">
+          <div style="font-size:13px;color:#4B5563;">Loading…</div>
+        </div>
+        <div id="cnpay-amount" class="tabular" style="font-size:22px;font-weight:900;"></div>
+        <div id="cnpay-order-no" class="tabular" style="font-size:12px;color:var(--muted);"></div>
+        <div id="cnpay-status" style="font-size:13px;color:var(--muted);text-align:center;line-height:1.5;">
+          ${esc(t('cnPayWaiting', { ch: chLabel }))}
+        </div>
+        <a id="cnpay-open-link" class="filter-chip hidden" target="_blank" rel="noopener" style="text-decoration:none;font-size:12.5px;">
+          ${esc(t('cnPayOpenLink'))} ↗
+        </a>
+      </div>
+    `;
+
+    openSheet(chLabel, '', body, async (sheet) => {
+      const qrBox = sheet.querySelector('#cnpay-qr-box');
+      const amtEl = sheet.querySelector('#cnpay-amount');
+      const ordEl = sheet.querySelector('#cnpay-order-no');
+      const statusEl = sheet.querySelector('#cnpay-status');
+      const openLink = sheet.querySelector('#cnpay-open-link');
+      const deviceId = lic.getDeviceId();
+      const email = (state.settings.displayName || '').includes('@') ? state.settings.displayName.trim() : '';
+
+      try {
+        const resp = await fetch(`${apiBase}/api/pay/create`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ channel, deviceId, email })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.codeUrl || !data.orderNo) {
+          statusEl.textContent = mapLicenseError(data.error || `HTTP_${resp.status}`);
+          qrBox.innerHTML = `<div style="font-size:12.5px;color:#EF4444;padding:12px;text-align:center;">${esc(statusEl.textContent)}</div>`;
+          return;
+        }
+
+        amtEl.textContent = `¥${((data.amountFen || 2800) / 100).toFixed(2)}`;
+        ordEl.textContent = t('cnPayOrderNo', { no: data.orderNo });
+        if (window.DayPulseQR) {
+          qrBox.innerHTML = window.DayPulseQR.toSVG(data.codeUrl, { size: 210 });
+        }
+        if (channel === 'alipay' && data.codeUrl.startsWith('https://')) {
+          openLink.href = data.codeUrl;
+          openLink.classList.remove('hidden');
+        }
+
+        if (payPollTimer) clearInterval(payPollTimer);
+        payPollTimer = setInterval(async () => {
+          try {
+            const pResp = await fetch(
+              `${apiBase}/api/pay/status?orderNo=${encodeURIComponent(data.orderNo)}&deviceId=${encodeURIComponent(deviceId)}`
+            );
+            const pData = await pResp.json().catch(() => ({}));
+            if (pResp.ok && pData.status === 'paid' && pData.token) {
+              clearInterval(payPollTimer);
+              payPollTimer = null;
+              const act = await lic.activateVerifiedToken(pData.token, pData.publicKeySpki, 'cloud');
+              if (act.ok) {
+                haptic(20);
+                showToast(t('cnPaySuccess'));
+                closeSheet();
+                render();
+              } else {
+                statusEl.textContent = mapLicenseError(act.error);
+              }
+            }
+          } catch {}
+        }, 2000);
+      } catch (e) {
+        statusEl.textContent = mapLicenseError('NETWORK_ERROR');
+      }
+    });
   }
 
   function openSupportAuthorSheet() {
@@ -3333,6 +4085,24 @@
     e.target.value = '';
   });
 
+  const qrInputEl = document.getElementById('custom-qr-input');
+  if (qrInputEl) {
+    qrInputEl.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!file) return;
+      if (file.size > 200 * 1024) {
+        showToast(t('posterQRTooBig'));
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (customQRCallback) customQRCallback(String(reader.result || ''));
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden) syncTimerFromClock();
   });
@@ -3376,6 +4146,12 @@
   configureTimer('focus', state.settings.focusMinutes);
   restoreTimer();
   render();
+  if (window.DayPulseLicense) {
+    const wasPro = isProActive();
+    window.DayPulseLicense.reverifyStored().then((nowPro) => {
+      if (wasPro !== nowPro) render();
+    }).catch(() => {});
+  }
   if (storageBlocked) showStorageWarning();
   window.addEventListener('pageshow', syncTimerFromClock);
   window.addEventListener('storage', event => {

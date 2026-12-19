@@ -1,8 +1,13 @@
-const CACHE_NAME = 'daypulse-pwa-v1.2.1';
+const CACHE_NAME = 'daypulse-pwa-v1.3.4';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
   './styles.css',
+  './pricing.html',
+  './terms.html',
+  './license.js',
+  './sync.js',
+  './qrcode.js',
   './ambient.js',
   './share-poster.js',
   './app.js',

@@ -10,6 +10,8 @@
 
   let cachedIcon = null;
   let cachedQR = null;
+  let cachedCustomQRKey = '';
+  let cachedCustomQR = null;
 
   function loadImage(src) {
     return new Promise((resolve) => {
@@ -20,9 +22,16 @@
     });
   }
 
-  async function ensureAssets() {
+  async function ensureAssets(customQRDataUrl) {
     if (!cachedIcon) cachedIcon = await loadImage('icons/icon-192.png');
     if (!cachedQR) cachedQR = await loadImage('icons/app-qr.png');
+    if (customQRDataUrl && customQRDataUrl !== cachedCustomQRKey) {
+      cachedCustomQRKey = customQRDataUrl;
+      cachedCustomQR = await loadImage(customQRDataUrl);
+    } else if (!customQRDataUrl) {
+      cachedCustomQRKey = '';
+      cachedCustomQR = null;
+    }
   }
 
   function roundRectPath(ctx, x, y, w, h, r) {
@@ -92,6 +101,36 @@
         accent: accentHex
       };
     }
+    if (style === 'aurora') {
+      return {
+        bgTop: '#1A1438',
+        bgMid: '#182449',
+        bgBot: '#0B2E36',
+        glow: '#A78BFA',
+        cardBg: 'rgba(255,255,255,0.08)',
+        cardBorder: 'rgba(196,181,253,0.22)',
+        text: '#FFFFFF',
+        muted: 'rgba(226,232,240,0.78)',
+        subtle: 'rgba(148,163,184,0.72)',
+        track: 'rgba(255,255,255,0.14)',
+        accent: '#A78BFA'
+      };
+    }
+    if (style === 'obsidian') {
+      return {
+        bgTop: '#0E0F12',
+        bgMid: '#0A0B0D',
+        bgBot: '#050608',
+        glow: '#F59E0B',
+        cardBg: 'rgba(255,255,255,0.045)',
+        cardBorder: 'rgba(245,158,11,0.22)',
+        text: '#FAFAF9',
+        muted: 'rgba(214,211,209,0.72)',
+        subtle: 'rgba(168,162,158,0.62)',
+        track: 'rgba(255,255,255,0.11)',
+        accent: '#F59E0B'
+      };
+    }
     // midnight default
     return {
       bgTop: '#11162B',
@@ -109,12 +148,12 @@
   }
 
   async function renderPosterCanvas(canvas, payload) {
-    await ensureAssets();
+    await ensureAssets(payload.customQRDataUrl || '');
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
     const tk = styleTokens(payload.style || 'midnight', payload.accentHex || '#FF6B4A');
-    const accent2 = payload.accentHex2 || '#FFB347';
+    const accent2 = payload.style === 'obsidian' ? '#FCD34D' : payload.style === 'aurora' ? '#2DD4BF' : (payload.accentHex2 || '#FFB347');
     const zh = payload.lang === 'zh';
 
     // 1. Background gradient
@@ -191,8 +230,28 @@
     ctx.font = `500 27px ${fontStack}`;
     drawWrappedText(ctx, payload.quote || '', padX + 70, quoteY + 62, W - padX * 2 - 108, 40, 2);
 
-    // 5. Footer Promo + Real Scannable QR Code
+    // 5. Footer Promo / Pro White-label or Watermark-free Signature
     const footY = 1604;
+    if (payload.hideWatermark) {
+      const sigText = (payload.customFooterTitle || '').trim();
+      const subText = (payload.customFooterSubtitle || '').trim();
+      if (sigText || subText) {
+        ctx.textAlign = 'center';
+        if (sigText) {
+          ctx.fillStyle = tk.text;
+          ctx.font = `700 30px ${fontStack}`;
+          ctx.fillText(sigText.slice(0, 32), W / 2, footY + 96);
+        }
+        if (subText) {
+          ctx.fillStyle = tk.muted;
+          ctx.font = `500 22px ${fontStack}`;
+          ctx.fillText(subText.slice(0, 48), W / 2, footY + 142);
+        }
+        ctx.textAlign = 'left';
+      }
+      return;
+    }
+
     roundRectPath(ctx, padX, footY, W - padX * 2, 224, 34);
     ctx.fillStyle = tk.cardBg;
     ctx.fill();
@@ -200,29 +259,34 @@
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // QR Code card on right
+    // QR Code card on right (Pro can supply custom community/brand QR)
     const qrBox = 168;
     const qrX = W - padX - qrBox - 28;
     const qrY = footY + (224 - qrBox) / 2;
     roundRectPath(ctx, qrX, qrY, qrBox, qrBox, 20);
     ctx.fillStyle = '#FFFFFF';
     ctx.fill();
-    if (cachedQR) {
-      ctx.drawImage(cachedQR, qrX + 8, qrY + 8, qrBox - 16, qrBox - 16);
+    const activeQR = cachedCustomQR || cachedQR;
+    if (activeQR) {
+      ctx.drawImage(activeQR, qrX + 8, qrY + 8, qrBox - 16, qrBox - 16);
     }
 
-    // Left promo copy
+    // Left promo / custom white-label copy
+    const fTitle = (payload.customFooterTitle || '').trim() || (zh ? '扫码开启你的每日好节奏' : 'Scan to Start Your Daily Pulse');
+    const fSub = (payload.customFooterSubtitle || '').trim() || (zh ? '习惯打卡 · 番茄专注 · 15 周热力图' : 'Habits · Pomodoro Focus · Heatmaps');
+    const fTag = (payload.customFooterTag || '').trim() || (zh ? '免费免登录 · iPhone 可添加到桌面离线用' : 'Free · Private · Install to Home Screen');
+
     ctx.fillStyle = tk.text;
     ctx.font = `800 34px ${fontStack}`;
-    ctx.fillText(zh ? '扫码开启你的每日好节奏' : 'Scan to Start Your Daily Pulse', padX + 34, footY + 78);
+    ctx.fillText(fTitle.slice(0, 22), padX + 34, footY + 78);
 
     ctx.fillStyle = tk.muted;
     ctx.font = `500 24px ${fontStack}`;
-    ctx.fillText(zh ? '习惯打卡 · 番茄专注 · 15 周热力图' : 'Habits · Pomodoro Focus · Heatmaps', padX + 34, footY + 124);
+    ctx.fillText(fSub.slice(0, 32), padX + 34, footY + 124);
 
     ctx.fillStyle = tk.accent;
     ctx.font = `600 22px ${fontStack}`;
-    ctx.fillText(zh ? '免费免登录 · iPhone 可添加到桌面离线用' : 'Free · Private · Install to Home Screen', padX + 34, footY + 172);
+    ctx.fillText(fTag.slice(0, 34), padX + 34, footY + 172);
   }
 
   function drawTodayTemplate(ctx, payload, tk, accent2, fontStack, padX, zh) {

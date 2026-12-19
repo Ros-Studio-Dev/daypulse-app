@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>产品定价与交付说明 · 日律 DayPulse</title>
+  <meta name="description" content="日律 DayPulse 习惯打卡与番茄专注工具功能对比、终身买断价格、虚拟商品交付与售后说明。" />
+  <link rel="icon" type="image/png" href="icons/favicon.png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .doc-shell { max-width: 760px; margin: 0 auto; padding: 28px 18px 64px; }
+    .doc-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 24px; }
+    .doc-brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+    .doc-brand img { width: 44px; height: 44px; border-radius: 12px; }
+    .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 18px 0 24px; }
+    .price-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-card); }
+    .price-card.featured { border-color: rgba(245, 158, 11, 0.45); background: linear-gradient(155deg, color-mix(in srgb, #F59E0B 10%, var(--card)), var(--card)); }
+    .price-val { font-size: 34px; font-weight: 900; margin: 10px 0 4px; }
+    .price-list { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-direction: column; gap: 9px; font-size: 14px; color: var(--muted); }
+    .info-card { background: var(--card); border: 1px solid var(--card-border); border-radius: 20px; padding: 20px; margin-bottom: 14px; font-size: 14px; line-height: 1.75; color: var(--muted); }
+    .info-card h2 { margin: 0 0 8px; font-size: 16px; color: var(--text); }
+  </style>
+</head>
+<body>
+  <main class="doc-shell">
+    <header class="doc-header">
+      <a class="doc-brand" href="./">
+        <img src="icons/icon-192.png" alt="日律 DayPulse" />
+        <div>
+          <div style="font-size:18px;font-weight:800;">日律 · DayPulse</div>
+          <div style="font-size:12px;color:var(--muted);">产品功能与定价说明</div>
+        </div>
+      </a>
+      <a class="filter-chip active" href="./" style="text-decoration:none;">返回应用</a>
+    </header>
+
+    <section>
+      <h1 style="margin:0 0 8px;font-size:26px;font-weight:900;">简单透明，一次买断无订阅</h1>
+      <p style="margin:0;color:var(--muted);font-size:14.5px;line-height:1.6;">
+        日律是一款专注于习惯打卡、番茄专注与 15 周热力图统计的个人效率软件。核心本地功能永久免费，零广告、零第三方追踪。
+      </p>
+
+      <div class="price-grid">
+        <div class="price-card">
+          <div style="font-size:13px;font-weight:700;color:var(--muted);">免费版 · Free</div>
+          <div class="price-val tabular">¥0</div>
+          <div style="font-size:12.5px;color:var(--muted);">永久免费 · 免登录即用</div>
+          <ul class="price-list">
+            <li>✓ 习惯打卡（单次 / 计次 / 时长 / 排期）</li>
+            <li>✓ 联动番茄专注计时器</li>
+            <li>✓ 4 种离线合成白噪音（单轨）</li>
+            <li>✓ 15 周活动热力图与趋势统计</li>
+            <li>✓ 3 套分享海报模板（含二维码）</li>
+            <li>✓ 完整 JSON 备份导入导出 &amp; CSV 报表</li>
+          </ul>
+        </div>
+
+        <div class="price-card featured">
+          <div style="display:flex;align-items:center;gap:6px;">
+            <span style="font-size:13px;font-weight:800;color:var(--accent);">日律 Pro · 终身买断</span>
+            <span class="pro-badge">LIFETIME</span>
+          </div>
+          <div class="price-val tabular">¥28 <span style="font-size:14px;font-weight:600;color:var(--muted);">/ 一次性</span></div>
+          <div style="font-size:12.5px;color:var(--muted);">无自动续费 · 支持换机或清缓存后凭码恢复</div>
+          <ul class="price-list">
+            <li>✓ 包含免费版全部功能</li>
+            <li>✓ 分享海报去水印、自定义品牌落款与专属二维码</li>
+            <li>✓ 极光 / 曜黑 2 套高级海报皮肤</li>
+            <li>✓ 多音轨白噪音自由混音 + 定时渐弱关闭</li>
+            <li>✓ 可选端到端加密云同步（AES-GCM-256）</li>
+            <li>✓ 换机或清理缓存后可随时凭订单/激活码恢复</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-card">
+      <h2>购买与虚拟商品交付流程</h2>
+      <p style="margin:0;">
+        1. 点击应用内「设置 → 升级日律 Pro → 购买兑换码（微信 / 支付宝）」，前往合作发卡/数字商品平台完成付款。<br />
+        2. 付款成功后平台自动发货一串 <code>DP1.xxx</code> 签名激活码，回到日律「设置 → 升级日律 Pro」，点击「一键粘贴」并激活即可解锁。<br />
+        3. 若需在 iOS App Store 原生客户端购买，请在 App Store 安装原生版并通过 Apple 官方内购（StoreKit 2）解锁。
+      </p>
+    </section>
+
+    <section class="info-card">
+      <h2>退款与售后服务</h2>
+      <p style="margin:0;">
+        · 如因技术故障无法激活，或购买后 <strong>7 日内未成功绑定使用</strong>，请联系客服凭订单号申请全额退款。<br />
+        · 如已清理浏览器缓存或更换设备，在「设置 → 升级日律 Pro → 输入激活码 / 恢复购买」重新激活即可。<br />
+        · 详情请查阅 <a href="terms.html" style="color:var(--accent);">用户服务协议与退款政策</a>。
+      </p>
+    </section>
+
+    <section class="info-card">
+      <h2>售后与联系方式</h2>
+      <!-- 升级为个体工商户官方微信/支付宝商户时，请在此补充：个体户全称、18位统一社会信用代码、客服邮箱及ICP备案号 -->
+      <p style="margin:0;">
+        运营团队：日律 · DayPulse 独立开发团队（ros-studio-dev）<br />
+        在线支持与售后：<a href="https://ros-studio-dev.github.io/daypulse-support/support.html" target="_blank" rel="noopener" style="color:var(--accent);">帮助与支持页</a> · <a href="https://github.com/Ros-Studio-Dev/daypulse-support/issues" target="_blank" rel="noopener" style="color:var(--accent);">提交工单 / 退款申请</a><br />
+        隐私说明：<a href="https://ros-studio-dev.github.io/daypulse-support/privacy-policy.html" target="_blank" rel="noopener" style="color:var(--accent);">隐私政策</a>
+      </p>
+    </section>
+    <section class="info-card">
+      <h2>Pricing &amp; Delivery Summary (English)</h2>
+      <p style="margin:0;">
+        <strong>DayPulse Free ($0):</strong> Core habit tracker, Pomodoro focus timer, 4 offline procedural ambient sounds, 15-week heatmap, 3 share poster templates, and full JSON/CSV backup export/import — free forever with zero ads or trackers.<br />
+        <strong>DayPulse Pro Lifetime ($6.99 USD / ¥28 CNY, one-time):</strong> Watermark-free white-label share posters (custom brand text &amp; QR + Aurora &amp; Obsidian skins), multi-track ambient audio mixer with 30s sleep fade-out timer, and optional end-to-end encrypted cloud sync. No subscription, no auto-renewal. License key delivered immediately after checkout; 7-day refund policy applies for unactivated orders or technical issues.<br />
+        <strong>Support &amp; Policies:</strong> <a href="terms.html" style="color:var(--accent);">Terms &amp; Refund Policy</a> · <a href="https://ros-studio-dev.github.io/daypulse-support/privacy-policy.html" target="_blank" rel="noopener" style="color:var(--accent);">Privacy Policy</a> · <a href="https://github.com/Ros-Studio-Dev/daypulse-support/issues" target="_blank" rel="noopener" style="color:var(--accent);">Contact Support</a>
+      </p>
+    </section>
+  </main>
+</body>
+</html>
