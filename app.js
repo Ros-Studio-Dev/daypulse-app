@@ -297,9 +297,9 @@
       displayNamePh: '例如：小宇的自律日常（可选）',
       showDailyQuote: '首页显示每日一句',
       proHeroTitle: '解锁 日律 Pro（一次性买断）',
-      proHeroSub: '海报去水印/白标定制 · 多音轨混音与定时渐弱 · 加密云同步',
+      proHeroSub: '海报去水印与白标定制 · 多音轨混音与定时渐弱',
       proActiveTitle: '已解锁 日律 Pro',
-      proActiveSub: '感谢支持独立开发，全部高级功能已永久激活',
+      proActiveSub: '海报与混音高级功能已解锁',
       proSheetTitle: '日律 Pro · 终身买断',
       proBuyTagline: '一次付费 · 无自动续费 · 永久本地隐私 · 支持换机恢复',
       proFeatPosterTitle: '海报去水印 & 白标品牌定制',
@@ -308,9 +308,10 @@
       proFeatMixerSub: '雨声/海浪/壁炉/咖啡馆自由叠加，结束前 30 秒平滑淡出',
       proFeatSyncTitle: '端到端加密云同步（可选）',
       proFeatSyncSub: '本地 AES-GCM 加密后同步至 Cloudflare，密码永不上传',
-      proBuyGlobal: '立即购买 Pro（全球卡 / 微信支付）',
+      proBuyGlobal: '通过 Dodo Payments 购买 Pro',
+      proBuySandbox: '打开 Dodo 测试结账（不会扣款）',
       proBuyDomestic: '购买兑换码（微信 / 支付宝）',
-      proCheckoutUnset: '请先在 web-pwa/license.js 的 PRO_CONFIG 中填写商品购买链接（如面包多 / 爱发电 / 发卡店）',
+      proCheckoutUnset: 'Pro 在线购买暂未开放。已有激活码可在下方使用。',
       proPasteBtn: '一键粘贴',
       proPastedToast: '已从剪贴板粘贴激活码',
       proPasteDenied: '无法读取剪贴板，请长按输入框手动粘贴',
@@ -323,11 +324,13 @@
       proActivatedToast: '恭喜！日律 Pro 已激活',
       proDeactivateBtn: '解除当前设备激活',
       proDeactivateConfirm: '确定解除此设备的 Pro 激活吗？之后仍可用激活码重新恢复。',
+      proDeactivateFailed: '暂时无法解除激活，请检查网络后重试。',
+      proErrWrongProduct: '此许可证不适用于日律 Pro。',
       proErrInvalid: '激活码格式无效，请检查是否完整复制',
       proErrSig: '激活码签名校验失败',
       proErrExpired: '该激活码已过期',
       proErrNoKey: '尚未配置公钥（请在 license.js 填入 publicKeySpki）',
-      proErrNoCloud: '尚未配置云端 API 地址（apiBaseUrl）',
+      proErrNoCloud: '在线许可证激活暂未开放。',
       proErrGeneric: '激活失败：{code}',
       mixerToggle: '多音轨混音 & 定时渐弱',
       sleepTimer: '定时渐弱关闭',
@@ -346,7 +349,7 @@
       styleAurora: '极光',
       styleObsidian: '曜黑',
       cloudSyncTitle: '端到端加密云同步',
-      cloudSyncNotConfigured: '尚未接入 Cloudflare Worker（详见 cloud-sync/README.md）',
+      cloudSyncNotConfigured: '加密云同步暂未开放。',
       cloudPassPh: '设置同步加密口令（至少 6 位，仅本地记忆）',
       cloudPushBtn: '加密上传备份',
       cloudPullBtn: '从云端恢复',
@@ -547,9 +550,9 @@
       displayNamePh: 'e.g. Alex (optional)',
       showDailyQuote: 'Show Daily Quote on Today',
       proHeroTitle: 'Unlock DayPulse Pro (One-Time)',
-      proHeroSub: 'Watermark-free white-label posters · Audio mixer & sleep timer · Encrypted sync',
+      proHeroSub: 'Watermark-free white-label posters · Audio mixer & sleep timer',
       proActiveTitle: 'DayPulse Pro Active',
-      proActiveSub: 'Thank you for supporting indie dev. All Pro features are unlocked.',
+      proActiveSub: 'Premium poster and audio mixer features are unlocked.',
       proSheetTitle: 'DayPulse Pro · Lifetime',
       proBuyTagline: 'One-time purchase · No subscription · 100% private · Restore anytime',
       proFeatPosterTitle: 'Watermark-Free & White-Label Posters',
@@ -558,9 +561,10 @@
       proFeatMixerSub: 'Blend Rain, Ocean, Fire & Café with a smooth 30s fade-out timer',
       proFeatSyncTitle: 'End-to-End Encrypted Cloud Sync',
       proFeatSyncSub: 'Local AES-GCM encryption before upload; passphrase never leaves device',
-      proBuyGlobal: 'Buy Pro (Card / WeChat Pay)',
+      proBuyGlobal: 'Buy Pro with Dodo Payments',
+      proBuySandbox: 'Open Dodo test checkout (no charge)',
       proBuyDomestic: 'Buy Key (WeChat / Alipay)',
-      proCheckoutUnset: 'Configure checkout URLs in web-pwa/license.js (PRO_CONFIG) first.',
+      proCheckoutUnset: 'Online purchases are not available yet. You can enter an existing license key below.',
       proPasteBtn: 'Paste',
       proPastedToast: 'Pasted license key from clipboard',
       proPasteDenied: 'Clipboard access blocked — please paste manually',
@@ -573,11 +577,13 @@
       proActivatedToast: 'DayPulse Pro unlocked!',
       proDeactivateBtn: 'Deactivate This Device',
       proDeactivateConfirm: 'Remove Pro license from this device? You can reactivate with your key anytime.',
+      proDeactivateFailed: 'Could not deactivate this device. Check your connection and try again.',
+      proErrWrongProduct: 'This license key is for a different product.',
       proErrInvalid: 'Invalid license format. Check that the full key was pasted.',
       proErrSig: 'License signature verification failed.',
       proErrExpired: 'This license key has expired.',
       proErrNoKey: 'Public key not configured yet (set publicKeySpki in license.js).',
-      proErrNoCloud: 'Cloud API endpoint not configured (set apiBaseUrl in license.js).',
+      proErrNoCloud: 'Online license activation is not available yet.',
       proErrGeneric: 'Activation failed: {code}',
       mixerToggle: 'Multi-Track Mixer & Sleep Timer',
       sleepTimer: 'Sleep Fade-Out Timer',
@@ -596,7 +602,7 @@
       styleAurora: 'Aurora',
       styleObsidian: 'Obsidian',
       cloudSyncTitle: 'Encrypted Cloud Sync',
-      cloudSyncNotConfigured: 'Cloudflare Worker not configured yet (see cloud-sync/README.md).',
+      cloudSyncNotConfigured: 'Encrypted cloud sync is not available yet.',
       cloudPassPh: 'Sync encryption passphrase (6+ chars, never sent)',
       cloudPushBtn: 'Encrypt & Upload',
       cloudPullBtn: 'Pull & Merge',
@@ -2934,7 +2940,7 @@
           </a>
           <div class="setting-row">
             <span>DayPulse PWA</span>
-            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.3.4 (${proUnlocked ? 'Pro' : 'Free'})</span>
+            <span class="tabular" style="color:var(--muted);font-size:13.5px;">v1.3.5 (${proUnlocked ? 'Pro' : 'Free'})</span>
           </div>
         </div>
       </div>
@@ -3668,6 +3674,7 @@
       case 'EXPIRED': return t('proErrExpired');
       case 'LICENSE_NOT_FOUND': return t('proErrNotFound');
       case 'ACTIVATION_LIMIT_REACHED': return t('proErrLimit');
+      case 'WRONG_PRODUCT': return t('proErrWrongProduct');
       case 'PUBLIC_KEY_NOT_CONFIGURED': return t('proErrNoKey');
       case 'CLOUD_NOT_CONFIGURED': return t('proErrNoCloud');
       default: return t('proErrGeneric', { code: code || 'UNKNOWN' });
@@ -3679,7 +3686,7 @@
     const sync = window.DayPulseSync;
     const cfg = lic ? lic.getConfig() : {};
     const info = lic ? lic.getInfo() : { active: false };
-    const price = currentLang() === 'zh' ? (cfg.priceLabelZh || '¥28') : (cfg.priceLabelEn || '$6.99');
+    const price = currentLang() === 'zh' ? cfg.priceLabelZh : cfg.priceLabelEn;
     const syncStatus = sync ? sync.getStatus() : { configured: false, enabled: false, lastSyncAt: 0 };
 
     const featRow = (key, icon, color, bg, title, sub) => `
@@ -3704,13 +3711,13 @@
               <div style="font-size:12px;color:var(--muted);margin-top:2px;">${esc(t('proBuyTagline'))}</div>
             </div>
           </div>
-          ${!info.active ? `<span class="tabular" style="font-size:20px;font-weight:900;color:var(--accent);">${esc(price)}</span>` : proBadgeHTML(true)}
+          ${info.active ? proBadgeHTML(true) : price ? `<span class="tabular" style="font-size:20px;font-weight:900;color:var(--accent);">${esc(price)}</span>` : ''}
         </div>
 
         <div class="pro-feature-list">
           ${featRow('poster_custom', ICONS.share, '#FF6B4A', 'rgba(255,107,74,0.14)', t('proFeatPosterTitle'), t('proFeatPosterSub'))}
           ${featRow('ambient_mixer', ICONS.sliders, '#F59E0B', 'rgba(245,158,11,0.14)', t('proFeatMixerTitle'), t('proFeatMixerSub'))}
-          ${featRow('cloud_sync', ICONS.cloud, '#0EA5E9', 'rgba(14,165,233,0.14)', t('proFeatSyncTitle'), t('proFeatSyncSub'))}
+          ${syncStatus.configured ? featRow('cloud_sync', ICONS.cloud, '#0EA5E9', 'rgba(14,165,233,0.14)', t('proFeatSyncTitle'), t('proFeatSyncSub')) : ''}
         </div>
       </div>
 
@@ -3750,18 +3757,14 @@
             <button class="checkout-btn" id="btn-pay-wechat" style="background:#07C160;color:#fff;border:none;">${esc(t('cnPayWechat'))}</button>
             <button class="checkout-btn" id="btn-pay-alipay" style="background:#1677FF;color:#fff;border:none;">${esc(t('cnPayAlipay'))}</button>
           </div>
-        ` : cfg.globalCheckoutUrl && !cfg.domesticCheckoutUrl ? `
-          <button class="checkout-btn primary" id="btn-buy-global" style="width:100%;">${esc(t('proBuyGlobal'))}</button>
-        ` : `
-          <button class="checkout-btn primary" id="btn-buy-domestic" style="width:100%;">${esc(t('proBuyDomestic'))}</button>
-        `}
-
-        ${cfg.apiBaseUrl || (cfg.globalCheckoutUrl && cfg.domesticCheckoutUrl) ? `
-          <div class="checkout-row">
-            <button class="checkout-btn ${cfg.apiBaseUrl ? 'primary' : ''}" id="btn-buy-global">${esc(t('proBuyGlobal'))}</button>
-            <button class="checkout-btn" id="btn-buy-domestic">${esc(t('proBuyDomestic'))}</button>
-          </div>
         ` : ''}
+
+        ${cfg.globalCheckoutUrl || cfg.domesticCheckoutUrl ? `
+          <div class="checkout-row">
+            ${cfg.globalCheckoutUrl ? `<button class="checkout-btn primary" id="btn-buy-global">${esc(t(cfg.dodoMode === 'test' ? 'proBuySandbox' : 'proBuyGlobal'))}</button>` : ''}
+            ${cfg.domesticCheckoutUrl ? `<button class="checkout-btn" id="btn-buy-domestic">${esc(t('proBuyDomestic'))}</button>` : ''}
+          </div>
+        ` : cfg.apiBaseUrl ? '' : `<p style="margin:0;color:var(--muted);font-size:13px;">${esc(t('proCheckoutUnset'))}</p>`}
 
         <div style="display:flex;justify-content:center;gap:18px;font-size:12px;">
           <a href="pricing.html" target="_blank" rel="noopener" style="color:var(--muted);text-decoration:none;">${esc(t('pricingLink'))}</a>
@@ -3844,9 +3847,14 @@
 
       const deactBtn = sheet.querySelector('#btn-pro-deactivate');
       if (deactBtn) {
-        deactBtn.onclick = () => {
+        deactBtn.onclick = async () => {
           if (!confirm(t('proDeactivateConfirm'))) return;
-          window.DayPulseLicense.deactivate();
+          deactBtn.disabled = true;
+          if (!await lic.deactivate()) {
+            deactBtn.disabled = false;
+            showToast(t('proDeactivateFailed'));
+            return;
+          }
           ambientMixerOpen = false;
           closeSheet();
           render();

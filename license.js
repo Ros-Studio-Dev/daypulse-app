@@ -4,7 +4,7 @@
   /**
    * DayPulse Pro License & End-to-End Encryption Module (zero dependencies).
    *
-   * Supports TWO zero-friction monetization modes:
+   * Supports Dodo license keys, offline DP1 keys, and optional Worker-issued licenses.
    *  1) Zero-backend offline Ed25519 license keys: `DP1.<base64url(payload)>.<base64url(sig)>`
    *     Generate keypair locally via `node scripts/license-tool.mjs keygen` and paste ONLY the
    *     public key into PRO_CONFIG.publicKeySpki below. NEVER put a private key in this file.
@@ -16,20 +16,26 @@
 
   const LICENSE_STORAGE_KEY = 'daypulse.pwa.license.v1';
   const DEVICE_ID_KEY = 'daypulse.pwa.device.v1';
+  const isLocal = typeof location !== 'undefined' && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
+  const dodoTestProductId = 'pdt_0NuPrGCtJE09buYtbOzFj';
+  // Set both fields from the verified live product before enabling public checkout.
+  const dodoLive = { productId: '', checkoutUrl: '' };
+  const dodoMode = isLocal ? 'test' : dodoLive.productId && dodoLive.checkoutUrl ? 'live' : '';
 
   const PRO_CONFIG = {
     // Public SPKI Ed25519 key (base64). Leave empty until you run scripts/license-tool.mjs keygen.
     publicKeySpki: 'MCowBQYDK2VwAyEAysjxHMxYFkY2VHcbAeHOaP16Uup5h4XB61BCHoNKYeA=',
     // Optional Cloudflare Worker base URL (no trailing slash) for online activation & cloud sync.
     apiBaseUrl: '',
-    // Checkout links (Dodo Test Mode link active until Live KYC verification completes).
-    globalCheckoutUrl: 'https://test.checkout.dodopayments.com/buy/pdt_0NuPrGCtJE09buYtbOzFj?quantity=1',
-    // Public zero-key Dodo License API base ('https://live.dodopayments.com' after going Live).
-    dodoLicenseApiBase: 'https://test.dodopayments.com',
-    dodoProductId: 'pdt_0NuPrGCtJE09buYtbOzFj',
-    domesticCheckoutUrl: '', // Optional CN fallback (e.g. Mianbaoduo / Afdian; wzyp.cn draft 1448363 requires ¥300 deposit)
-    priceLabelEn: '$6.99',
-    priceLabelZh: '¥28'
+    globalCheckoutUrl: dodoMode === 'test'
+      ? `https://test.checkout.dodopayments.com/buy/${dodoTestProductId}?quantity=1`
+      : dodoMode === 'live' ? dodoLive.checkoutUrl : '',
+    dodoLicenseApiBase: dodoMode ? `https://${dodoMode}.dodopayments.com` : '',
+    dodoProductId: dodoMode === 'test' ? dodoTestProductId : dodoLive.productId,
+    dodoMode,
+    domesticCheckoutUrl: '',
+    priceLabelEn: 'US$6.99',
+    priceLabelZh: 'US$6.99'
   };
 
   let memoryLicense = null;
@@ -163,6 +169,8 @@
   function isPro() {
     const rec = loadStored();
     if (!rec || !rec.payload || rec.verified !== true) return false;
+    // The previous release only issued Dodo keys in test mode.
+    if (rec.mode === 'dodo' && (rec.dodoMode || 'test') !== dodoMode) return false;
     if (rec.payload.tier !== 'pro') return false;
     if (isPayloadExpired(rec.payload)) return false;
     return true;
@@ -194,31 +202,42 @@
     };
   }
 
+  async function requestDodoLicense(action, body) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const response = await fetch(`${PRO_CONFIG.dodoLicenseApiBase}/licenses/${action}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: controller.signal
+      });
+      const data = await response.json().catch(() => null);
+      return { response, data };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
   async function reverifyStored() {
     const rec = loadStored();
     if (!rec) return false;
 
     // Dodo Payments public validation (gracefully stays unlocked when offline!)
     if (rec.mode === 'dodo') {
-      const dodoBase = (PRO_CONFIG.dodoLicenseApiBase || '').replace(/\/+$/, '');
-      if (!dodoBase) return isPro();
+      if (!isPro()) return false;
       try {
-        const resp = await fetch(`${dodoBase}/licenses/validate`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ license_key: rec.token })
+        const { response, data } = await requestDodoLicense('validate', {
+          license_key: rec.token,
+          license_key_instance_id: rec.instanceId || undefined
         });
-        if (!resp.ok) return isPro();
-        const data = await resp.json().catch(() => null);
-        if (data && data.valid === false) {
-          saveStored(null);
-          return false;
+        if (response.status === 404 || (response.ok && data?.valid === false)) {
+          if (loadStored() === rec) saveStored(null);
         }
-        return true;
       } catch {
         // Offline or network unreachable: keep cached Pro entitlement.
-        return isPro();
       }
+      return isPro();
     }
 
     if (!getActivePublicKey()) {
@@ -260,39 +279,41 @@
     const api = (PRO_CONFIG.apiBaseUrl || '').replace(/\/+$/, '');
     if (!api) {
       // Zero-backend Dodo Payments public license activation (no API key needed!)
-      const dodoBase = (PRO_CONFIG.dodoLicenseApiBase || '').replace(/\/+$/, '');
-      if (dodoBase) {
+      if (PRO_CONFIG.dodoLicenseApiBase) {
         try {
-          const resp = await fetch(`${dodoBase}/licenses/activate`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              license_key: clean,
-              name: `DayPulse Web (${getDeviceId().slice(0, 8)})`
-            })
-          });
-          const data = await resp.json().catch(() => ({}));
-          if (!resp.ok) {
-            if (resp.status === 404) return { ok: false, error: 'LICENSE_NOT_FOUND' };
-            if (resp.status === 422) return { ok: false, error: 'ACTIVATION_LIMIT_REACHED' };
-            return { ok: false, error: data.code || data.message || `HTTP_${resp.status}` };
+          const existing = loadStored();
+          if (existing?.token === clean && existing.mode === 'dodo' && await reverifyStored()) {
+            return { ok: true, info: getInfo() };
           }
-          const gotProductId = data.product && data.product.product_id;
-          if (PRO_CONFIG.dodoProductId && gotProductId && gotProductId !== PRO_CONFIG.dodoProductId) {
+          const { response, data } = await requestDodoLicense('activate', {
+            license_key: clean,
+            name: `DayPulse Web (${getDeviceId().slice(0, 8)})`
+          });
+          if (!response.ok) {
+            if (response.status === 404) return { ok: false, error: 'LICENSE_NOT_FOUND' };
+            if (response.status === 422) return { ok: false, error: 'ACTIVATION_LIMIT_REACHED' };
+            return { ok: false, error: data?.code || data?.message || `HTTP_${response.status}` };
+          }
+          if (!data?.id) return { ok: false, error: 'INVALID_LICENSE_RESPONSE' };
+          if (data.product?.product_id !== PRO_CONFIG.dodoProductId) {
+            await requestDodoLicense('deactivate', {
+              license_key: clean,
+              license_key_instance_id: data.id
+            }).catch(() => {});
             return { ok: false, error: 'WRONG_PRODUCT' };
           }
           saveStored({
             token: clean,
-            instanceId: data.id || '',
+            instanceId: data.id,
             payload: {
               v: 1,
               tier: 'pro',
               feats: ['*'],
               email: (data.customer && data.customer.email) || '',
-              orderId: data.id || '',
               iat: Math.floor(Date.now() / 1000)
             },
             mode: 'dodo',
+            dodoMode,
             verified: true,
             activatedAt: Date.now()
           });
@@ -347,22 +368,21 @@
     }
   }
 
-  function deactivate() {
+  async function deactivate() {
     const rec = loadStored();
-    if (rec && rec.mode === 'dodo' && rec.instanceId && PRO_CONFIG.dodoLicenseApiBase) {
-      const dodoBase = PRO_CONFIG.dodoLicenseApiBase.replace(/\/+$/, '');
+    if (rec?.mode === 'dodo' && rec.instanceId && isPro()) {
       try {
-        fetch(`${dodoBase}/licenses/deactivate`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            license_key: rec.token,
-            license_key_instance_id: rec.instanceId
-          })
-        }).catch(() => {});
-      } catch {}
+        const { response } = await requestDodoLicense('deactivate', {
+          license_key: rec.token,
+          license_key_instance_id: rec.instanceId
+        });
+        if (!response.ok && response.status !== 404) return false;
+      } catch {
+        return false;
+      }
     }
-    saveStored(null);
+    if (loadStored() === rec) saveStored(null);
+    return true;
   }
 
   // =========================================================================

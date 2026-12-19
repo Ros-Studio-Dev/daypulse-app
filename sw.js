@@ -1,4 +1,4 @@
-const CACHE_NAME = 'daypulse-pwa-v1.3.4';
+const CACHE_NAME = 'daypulse-pwa-v1.3.5';
 const PRECACHE_ASSETS = [
   './',
   './index.html',
